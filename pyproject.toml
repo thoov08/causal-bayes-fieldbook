@@ -1,0 +1,29 @@
+[project]
+name = "causal-bayes-course"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "altair>=6.4.0",
+    "arviz>=1.1",
+    "dowhy>=0.14",
+    "econml>=0.17.1",
+    "marimo>=0.26.1",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "nflreadpy>=0.1.5",
+    "nutpie>=0.16.11",
+    "pandas>=3.1.2",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pymc>=6",
+    "pymc-bart>=0.13.1",
+    "scikit-learn>=1.9.1",
+    "statsmodels>=0.15.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["coursekit"]

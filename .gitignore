@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# marimo
+__marimo__/
+.marimo/
+
+# Data and model output (NFL play-by-play is downloaded and cached on first run)
+data/
+*.nc
+*.parquet
+*.csv
+
+# Reference material that is not part of the course
+Causal_AI.md
+Causal_AI.pdf
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local environment and tooling
+.env
+.env.*
+.claude/

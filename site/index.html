@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Bayes Fieldbook</title>
+<meta name="claude:search" content="Companion page for a twelve-module hands-on course in causal inference and Bayesian modeling. It lists each module with its notebook launch command, objectives, a short quiz and a progress checkbox, and has six interactive labs with sliders: confounding and colliders, partial pooling, difference-in-differences, weak instruments, adstock and saturation, and decisions under uncertainty. A study guide and syllabus with simulations, set on a pale green page with dark ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a field notebook. Narrow sticky index on the left, one reading column, labs as ruled plates. */
+:root {
+  --paper: #f3f6f0;
+  --plate: #fbfcf9;
+  --ink: #15211b;
+  --muted: #5a6a61;
+  --rule: #cdd6cc;
+  --treat: #0b6e4f;      /* treatment, primary accent */
+  --bias: #c2452d;       /* the wrong answer */
+  --third: #b7791f;      /* the third variable */
+  --treat-soft: #dcebe3;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1613; --plate: #151e1a; --ink: #e4ebe5; --muted: #93a39a; --rule: #2a3731;
+    --treat: #56c596; --bias: #f08a6e; --third: #e0ad55; --treat-soft: #1c2f27;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1613; --plate: #151e1a; --ink: #e4ebe5; --muted: #93a39a; --rule: #2a3731;
+  --treat: #56c596; --bias: #f08a6e; --third: #e0ad55; --treat-soft: #1c2f27;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+a { color: var(--treat); }
+:focus-visible { outline: 2px solid var(--treat); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.08; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.num { font-variant-numeric: tabular-nums; }
+
+.shell { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+nav.index { position: sticky; top: 20px; align-self: start; display: flex; flex-direction: column; gap: 18px; font-size: 0.9rem; }
+nav.index .brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+nav.index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+nav.index a { color: var(--ink); text-decoration: none; border-left: 2px solid var(--rule); padding: 2px 0 2px 10px; display: block; }
+nav.index a:hover { border-left-color: var(--treat); color: var(--treat); }
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progress .bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.progress .bar i { display: block; height: 100%; background: var(--treat); width: 0; }
+.progress small { color: var(--muted); }
+main { display: flex; flex-direction: column; gap: 64px; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 20px; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+
+/* hero */
+.hero { gap: 26px; }
+.hero-demo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; }
+.hero-demo svg { width: 100%; height: auto; display: block; }
+.readout { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.big { display: flex; flex-direction: column; gap: 2px; }
+.big b { font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.big span { color: var(--muted); font-size: 0.9rem; }
+.big.wrong b { color: var(--bias); } .big.right b { color: var(--treat); }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
+.ctl { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); min-width: 170px; flex: 1 1 170px; }
+.ctl output { color: var(--ink); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ctl .row { display: flex; justify-content: space-between; gap: 8px; }
+input[type=range] { width: 100%; accent-color: var(--treat); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: 500 0.85rem var(--body); background: transparent; color: var(--ink); border: 0; border-right: 1px solid var(--rule); padding: 7px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* labs */
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; }
+.lab { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lab .tag { font: 500 0.72rem var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.lab canvas { width: 100%; height: 220px; display: block; }
+.lab .say { font-size: 0.93rem; border-left: 3px solid var(--third); padding-left: 10px; }
+.lab .say b { font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* syllabus */
+.part { display: flex; flex-direction: column; gap: 10px; }
+.part > h3 { color: var(--muted); font: 500 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+details.mod { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; }
+details.mod[open] { border-color: var(--ink); }
+details.mod summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; }
+details.mod summary::-webkit-details-marker { display: none; }
+.mod .n { font: 700 1.5rem var(--display); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mod.done .n { color: var(--treat); }
+.mod .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mod .t b { font-family: var(--display); font-size: 1.08rem; }
+.mod .t span { color: var(--muted); font-size: 0.88rem; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.chip { font: 500 0.7rem var(--mono); border: 1px solid var(--rule); border-radius: 99px; padding: 2px 8px; color: var(--muted); white-space: nowrap; }
+.chip.real { border-color: var(--treat); color: var(--treat); }
+.chip.done { background: var(--treat); border-color: var(--treat); color: var(--paper); }
+.mod .body { padding: 4px 16px 18px 72px; display: flex; flex-direction: column; gap: 16px; }
+.mod .body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 65ch; }
+.key { border-left: 3px solid var(--treat); padding-left: 12px; }
+.cmd { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.cmd code { flex: 1 1 260px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+button.act { font: 500 0.85rem var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+button.ghost { font: 500 0.85rem var(--body); background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.quiz { display: flex; flex-direction: column; gap: 16px; }
+.q { display: flex; flex-direction: column; gap: 8px; }
+.q p { font-weight: 500; }
+.q .opts { display: flex; flex-direction: column; gap: 6px; }
+.q .opts button { text-align: left; font: 400 0.93rem var(--body); background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+.q .opts button:hover { border-color: var(--ink); }
+.q .opts button.ok { border-color: var(--treat); background: var(--treat-soft); }
+.q .opts button.no { border-color: var(--bias); color: var(--bias); }
+.q .why { font-size: 0.9rem; color: var(--muted); }
+.setup ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+table { border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; }
+@media (max-width: 820px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav.index { position: static; }
+  nav.index ul { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
+  nav.index a { border-left: 0; padding-left: 0; text-decoration: underline; }
+  .hero-demo { grid-template-columns: minmax(0, 1fr); }
+  details.mod summary { grid-template-columns: 34px minmax(0, 1fr); }
+  .chips { grid-column: 2; justify-content: flex-start; }
+  .mod .body { padding-left: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Sections">
+    <div class="brand">Causal Bayes<br>Fieldbook</div>
+    <ul>
+      <li><a href="#start">The gap</a></li>
+      <li><a href="#syllabus">Syllabus</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#setup">Setup</a></li>
+    </ul>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><i id="pbar"></i></div>
+      <small id="ptext">0 of 14 complete</small>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="start">
+      <h1>The dashboard says +2.8 points. The program is worth +11.5.</h1>
+      <p class="lede">Twelve modules and two capstones on causal inference and Bayesian modeling, worked on B2B SaaS retention, pipeline, pricing and sales questions, and on NFL and PGA Tour data. You learn each idea by breaking it on data where the truth is known.</p>
+      <div class="hero-demo">
+        <div>
+          <svg viewBox="0 0 420 230" role="img" aria-label="Causal diagram: early usage causes both onboarding and renewal; onboarding causes renewal">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+            <line id="e1" x1="170" y1="62" x2="92" y2="150" stroke="var(--third)" stroke-width="3" marker-end="url(#ah)"/>
+            <line x1="250" y1="62" x2="328" y2="150" stroke="var(--third)" stroke-width="3" marker-end="url(#ah)"/>
+            <line x1="136" y1="178" x2="282" y2="178" stroke="var(--treat)" stroke-width="3" marker-end="url(#ah)"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="middle" fill="var(--ink)">
+              <rect x="140" y="18" width="140" height="44" rx="4" fill="var(--plate)" stroke="var(--third)" stroke-width="1.5"/>
+              <text x="210" y="45">Weak early usage</text>
+              <rect x="20" y="156" width="116" height="44" rx="4" fill="var(--plate)" stroke="var(--treat)" stroke-width="1.5"/>
+              <text x="78" y="183">Onboarded</text>
+              <rect x="284" y="156" width="116" height="44" rx="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="342" y="183">Renewed</text>
+              <text x="209" y="170" font-size="12" fill="var(--treat)">true effect</text>
+              <text x="92" y="100" font-size="12" fill="var(--third)">CSM targeting</text>
+              <text x="330" y="100" font-size="12" fill="var(--third)">churn risk</text>
+            </g>
+          </svg>
+          <div class="controls">
+            <label class="ctl" for="h-target"><span class="row">How hard CSMs target weak accounts <output id="h-target-o"></output></span>
+              <input type="range" id="h-target" min="0" max="2.5" step="0.05" value="1"></label>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="big wrong"><b class="num" id="h-naive"></b><span>What the dashboard shows: renewal gap, onboarded minus not</span></div>
+          <div class="big right"><b class="num">+11.5 pts</b><span>What onboarding does. It does not move with the slider.</span></div>
+          <p id="h-say" style="font-size:.93rem"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="syllabus">
+      <h2>Syllabus</h2>
+      <p>Each module is a marimo notebook that runs on your machine: concepts with live controls, a worked case, scaffolded exercises with an answer checker, and one open brief from a stakeholder. Plan on two hours each. Tick a module when you finish it; the quiz is here for the day after.</p>
+      <div id="parts" style="display:flex;flex-direction:column;gap:26px"></div>
+    </section>
+
+    <section id="labs">
+      <h2>Labs</h2>
+      <p>Six ideas that are easier to feel than to read. Each lab simulates fresh data in your browser from the settings you choose. The notebooks go deeper on real models.</p>
+      <div class="labs">
+        <div class="lab" id="lab-junction">
+          <span class="tag">Modules 1 and 3</span>
+          <h3>Should you control for Z?</h3>
+          <div class="seg" role="group" aria-label="Junction type">
+            <button type="button" data-k="fork" aria-pressed="true">Fork: Z causes both</button>
+            <button type="button" data-k="chain" aria-pressed="false">Chain: X works through Z</button>
+            <button type="button" data-k="collider" aria-pressed="false">Collider: both cause Z</button>
+          </div>
+          <canvas aria-label="Bar chart of estimated effects"></canvas>
+          <div class="controls">
+            <label class="ctl" for="j-s"><span class="row">Strength of Z's arrows <output id="j-s-o"></output></span><input type="range" id="j-s" min="0" max="2" step="0.1" value="1"></label>
+            <label class="ctl" for="j-b"><span class="row">True direct effect of X on Y <output id="j-b-o"></output></span><input type="range" id="j-b" min="-1" max="1" step="0.1" value="0.5"></label>
+          </div>
+          <p class="say" id="j-say"></p>
+        </div>
+
+        <div class="lab" id="lab-pool">
+          <span class="tag">Modules 2 and 6</span>
+          <h3>How far to regress a small sample</h3>
+          <canvas aria-label="Raw and partially pooled quarterback estimates against true skill"></canvas>
+          <div class="legend"><span><i style="background:var(--bias)"></i>raw average</span><span><i style="background:var(--treat)"></i>partially pooled</span><span><i style="background:var(--ink)"></i>true skill</span></div>
+          <div class="controls">
+            <label class="ctl" for="p-tau"><span class="row">Spread of true QB skill, EPA per play <output id="p-tau-o"></output></span><input type="range" id="p-tau" min="0.02" max="0.3" step="0.01" value="0.1"></label>
+            <label class="ctl" for="p-n"><span class="row">Typical dropbacks per QB <output id="p-n-o"></output></span><input type="range" id="p-n" min="30" max="600" step="10" value="150"></label>
+          </div>
+          <p class="say" id="p-say"></p>
+        </div>
+
+        <div class="lab" id="lab-did">
+          <span class="tag">Module 7</span>
+          <h3>Parallel trends is an assumption you can bend</h3>
+          <canvas aria-label="Treated and control regions over time with the assumed counterfactual"></canvas>
+          <div class="legend"><span><i style="background:var(--treat)"></i>treated regions</span><span><i style="background:var(--muted)"></i>control regions</span><span><i style="background:var(--bias)"></i>counterfactual DiD assumes</span><span><i style="background:var(--ink)"></i>true counterfactual</span></div>
+          <div class="controls">
+            <label class="ctl" for="d-eff"><span class="row">True effect of the pricing change <output id="d-eff-o"></output></span><input type="range" id="d-eff" min="-4" max="6" step="0.5" value="3"></label>
+            <label class="ctl" for="d-viol"><span class="row">Treated regions were already trending <output id="d-viol-o"></output></span><input type="range" id="d-viol" min="-0.6" max="0.6" step="0.05" value="0"></label>
+          </div>
+          <p class="say" id="d-say"></p>
+        </div>
+
+        <div class="lab" id="lab-iv">
+          <span class="tag">Module 8</span>
+          <h3>A weak instrument is not a noisy one. It is a wrong one.</h3>
+          <canvas aria-label="Histogram of instrumental variable estimates over repeated samples"></canvas>
+          <div class="legend"><span><i style="background:var(--treat)"></i>IV estimates over 400 samples</span><span><i style="background:var(--ink)"></i>truth</span><span><i style="background:var(--bias)"></i>plain regression</span></div>
+          <div class="controls">
+            <label class="ctl" for="i-pi"><span class="row">How much the nudge moves attendance <output id="i-pi-o"></output></span><input type="range" id="i-pi" min="0.02" max="0.8" step="0.02" value="0.4"></label>
+            <label class="ctl" for="i-n"><span class="row">Leads in the sample <output id="i-n-o"></output></span><input type="range" id="i-n" min="200" max="3000" step="100" value="600"></label>
+          </div>
+          <p class="say" id="i-say"></p>
+        </div>
+
+        <div class="lab" id="lab-mmm">
+          <span class="tag">Module 10</span>
+          <h3>Adstock and saturation</h3>
+          <canvas aria-label="Weekly spend, its carried-over effect, and the response curve"></canvas>
+          <div class="legend"><span><i style="background:var(--muted)"></i>weekly spend</span><span><i style="background:var(--treat)"></i>adstocked spend</span><span><i style="background:var(--third)"></i>response curve, right panel</span></div>
+          <div class="controls">
+            <label class="ctl" for="m-a"><span class="row">Carry-over per week <output id="m-a-o"></output></span><input type="range" id="m-a" min="0" max="0.9" step="0.05" value="0.5"></label>
+            <label class="ctl" for="m-k"><span class="row">Half-saturation spend, $k <output id="m-k-o"></output></span><input type="range" id="m-k" min="10" max="150" step="5" value="60"></label>
+            <label class="ctl" for="m-x"><span class="row">Current weekly spend, $k <output id="m-x-o"></output></span><input type="range" id="m-x" min="5" max="200" step="5" value="80"></label>
+          </div>
+          <p class="say" id="m-say"></p>
+        </div>
+
+        <div class="lab" id="lab-dec">
+          <span class="tag">Module 12</span>
+          <h3>Decide with the whole posterior</h3>
+          <canvas aria-label="Posterior of the effect with the break-even point"></canvas>
+          <div class="legend"><span><i style="background:var(--treat)"></i>program pays off</span><span><i style="background:var(--bias)"></i>program loses money</span></div>
+          <div class="controls">
+            <label class="ctl" for="x-m"><span class="row">Posterior mean effect, renewal pts <output id="x-m-o"></output></span><input type="range" id="x-m" min="-2" max="14" step="0.5" value="6"></label>
+            <label class="ctl" for="x-s"><span class="row">Posterior sd <output id="x-s-o"></output></span><input type="range" id="x-s" min="0.5" max="8" step="0.5" value="4"></label>
+            <label class="ctl" for="x-c"><span class="row">Break-even effect, pts <output id="x-c-o"></output></span><input type="range" id="x-c" min="0" max="12" step="0.5" value="4"></label>
+          </div>
+          <p class="say" id="x-say"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="setup">
+      <h2>Setup</h2>
+      <ol>
+        <li>Open a terminal in the course folder and install once: <code>uv sync</code></li>
+        <li>Start a module in edit mode, so you can change code and fill in exercises: <code>uv run marimo edit notebooks/01_ladder_and_dags.py</code></li>
+        <li>The first NFL module downloads play-by-play from nflverse and caches it under <code>data/nfl/</code>. Later runs are offline.</li>
+        <li>To use your own data in a work module, set <code>DATA_PATH</code> near the top of the notebook to a CSV or Parquet file with the documented columns. The answer checkers switch off, because real data has no answer key.</li>
+      </ol>
+      <div class="scroll"><table>
+        <thead><tr><th>Data</th><th>Source</th><th>Answer key</th></tr></thead>
+        <tbody>
+          <tr><td>B2B SaaS accounts, deals, marketing</td><td>Simulated from a stated causal model. Swap in your own extract.</td><td>Yes, for the simulated data</td></tr>
+          <tr><td>NFL play-by-play</td><td>Real, from nflverse through nflreadpy</td><td>No. Estimators are validated on semi-synthetic outcomes first.</td></tr>
+          <tr><td>PGA Tour strokes gained</td><td>Simulated in the shape of a round-level export. Swap in your own.</td><td>Yes, for the simulated data</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+
+<script id="module-data" type="application/json">[{"id": 1, "part": "Part I · Foundations", "title": "The ladder and the DAG", "file": "01_ladder_and_dags.py", "case": "Did guided onboarding cause more renewals?", "data": ["simulated SaaS"], "key_idea": "Model the process that made the data, including the causes you have no column for. The DAG, not the data, tells you which controls remove bias and which add it.", "objectives": ["Place a business question on a rung of the causal ladder and say what that rung demands", "Draw a data generating process as a DAG with latent variables", "Predict from the DAG which controls help (forks) and which hurt (mediators, colliders)", "Show the bias and its fix on data with a known true effect"], "quiz": [{"q": "CSMs give onboarding to accounts with weak early usage. Weak usage also predicts churn. The raw renewal gap between onboarded and other accounts will be:", "options": ["About right if the sample is big enough", "Too small, possibly the wrong sign", "Unbiased, because usage is measured", "Too large"], "answer": 1, "why": "Onboarded accounts start from behind, so the comparison understates the effect. Sample size does nothing for bias."}, {"q": "A colleague adds post-onboarding support tickets as a control. Onboarding raises tickets, and so does poor product fit, which also causes churn. What happens?", "options": ["Nothing, tickets are irrelevant", "Bias falls, since tickets predict churn", "Bias is created: tickets is a collider and a descendant of the treatment", "The estimate becomes the direct effect"], "answer": 2, "why": "Holding tickets fixed links onboarding to product fit. Among accounts with equal tickets, onboarded ones must have had better fit."}, {"q": "Champion strength is unmeasured. It drives early usage and renewal, and affects who gets onboarding only through early usage. Can you still estimate onboarding's effect?", "options": ["Yes, adjusting for early usage blocks the path through the champion", "Only with an instrument", "No, any latent confounder is fatal", "Only by adding every other column"], "answer": 0, "why": "You need every backdoor path blocked, not every confounder measured. Usage sits on the only path from the champion to the treatment."}, {"q": "\"Would Acme have renewed if we had onboarded it?\" is on which rung, and what does it need beyond a DAG?", "options": ["Rung 2, a randomised experiment", "Rung 2, a valid adjustment set", "Rung 3, assumptions about mechanism (a structural model)", "Rung 1, nothing"], "answer": 2, "why": "A single account's counterfactual is rung 3. Even a perfect experiment gives population effects, not what would have happened to Acme."}]}, {"id": 2, "part": "Part I · Foundations", "title": "The Bayesian workflow, generatively", "file": "02_bayesian_workflow_nfl.py", "case": "How good is each NFL quarterback really?", "data": ["real NFL"], "objectives": ["Write a model as a generative story before writing PyMC code, and use the story to choose the likelihood", "Run the full loop in PyMC 6 / ArviZ 1.x: prior predictive, fit, diagnostics gate, posterior predictive, one-step expansion, LOO comparison", "Tell a likelihood patch (Student-t) from a fix to the story (the variance of a game mean scales with 1/n)", "Read a shrinkage plot and turn a posterior into a probability and a points-per-game statement", "State what a well-fitting predictive model of quarterbacks does not say about causes"], "key_idea": "Write down how the data came to be before you fit anything: the story told us a game mean's noise is sigma/sqrt(n), which beat a robust likelihood by a wide margin. A model can pass every predictive check and still be silent about who deserves the credit.", "quiz": [{"q": "A hierarchical Normal model of QB game averages fails a posterior predictive check on kurtosis. Switching to a Student-t makes that check pass. What should you do next?", "options": ["Tighten the prior on the QB spread so extreme games are pulled in", "Drop the outlying games and refit the Normal", "Accept the Student-t: the check passes, so the model is adequate", "Ask what in the data-generating process produces the outliers, and test a statistic aimed at that explanation"], "answer": 3, "why": "A passing check certifies only the feature it tests. Here the tails came from games with few dropbacks; the Student-t still failed a spread-by-volume check, and modelling sigma/sqrt(n) fixed both with no extra parameter."}, {"q": "Adding a team-season effect to the QB model leaves LOO unchanged within one standard error, but the estimated spread of QB ability shrinks. What does this license?", "options": ["QBs matter less than previously thought", "The two models predict equally well and disagree about credit; prediction cannot settle that, so it is a causal question needing other evidence", "The model with more parameters is overfitting", "The team-season effect is noise and should be dropped"], "answer": 1, "why": "LOO ranks predictions. When models tie on prediction but split credit differently, the difference is about causal attribution, which needs variation (players who move) or assumptions, not a better predictive score."}, {"q": "A backup has +0.16 EPA/play on 180 dropbacks; a starter has +0.04 on 1,500. With tau about 0.10 and per-play sigma about 1.37, what is the best summary?", "options": ["The backup's estimate is shrunk about halfway to the league mean and the two posteriors overlap heavily; it is close to a coin flip", "Nothing can be said until the backup reaches 1,500 dropbacks", "The backup is clearly better: his average is four times higher", "The starter is clearly better because he has more data"], "answer": 0, "why": "The half-weight point sigma^2/tau^2 is about 175 dropbacks, so the backup's raw mean gets roughly half weight. The posterior probability he is better is near 50%, with a wide interval on the gap."}, {"q": "Your QB model passes diagnostics, posterior predictive checks and LOO. Which question can it answer without further assumptions?", "options": ["How much of this offense is caused by the play-caller?", "Whose EPA per dropback do we expect to be higher next week if everyone stays where they are?", "What would this QB's EPA be behind an average offensive line?", "How many points per game would we gain by signing this free agent?"], "answer": 1, "why": "Only the last is a prediction under the conditions that generated the data. The others change the line, the coach or the team, which are interventions or counterfactuals that need a causal model."}]}, {"id": 3, "part": "Part I · Foundations", "title": "Identification", "file": "03_identification.py", "case": "Does a proof of concept raise win rate?", "data": ["simulated SaaS"], "objectives": ["Run a causal analysis as five steps (query, model, identify, estimate, refute) and treat identification as a step with its own output", "Use d-separation to list open paths, apply the backdoor criterion, and choose the most efficient among several valid adjustment sets", "Recognise bad controls: mediators, colliders and selected samples, descendants of the outcome, M-bias, and instruments used as controls", "Test a DAG against data through its implied conditional independencies, and say what a pass does and does not show", "Read DoWhy's identify_effect output, and respond correctly when a query is not identified: stop, collect, use other structure, or bound"], "key_idea": "Identification is decided by the DAG and the list of columns you have, before any data is touched. If the effect is not identified, more rows only tighten the interval around the wrong number; the honest outputs are a data-collection request, a different design, or a bound, never an edited DAG.", "quiz": [{"q": "Sales Ops shows that POC deals win at more than twice the rate of other deals, even after adjusting for segment and deal size. Reps say they offer POCs to buyers who seem ready to move, and nothing in the CRM records that readiness. What does the adjusted number license?", "options": ["A causal effect, because the two main confounders were adjusted for", "A causal effect if a third-party intent score is added to the regression", "An association only. The effect is not identified from these columns, and under positive selection the number is at best an upper bound", "A causal effect once another year of opportunities shrinks the confidence interval"], "answer": 2, "why": "Buyer readiness opens a backdoor path that no available column blocks. More data shrinks the interval around the biased value, and a noisy proxy removes only part of the bias."}, {"q": "Finance restricts the analysis to opportunities that reached procurement and finds POC deals win no more often than the rest. What is the right reading?", "options": ["The result is more trustworthy because late-stage deals are more homogeneous", "POCs have no effect on deals that matter", "The comparison conditions on a variable caused by both the POC and buyer urgency, so it compares POC deals with unusually urgent non-POC deals and also removes the main route by which a POC helps", "The result is unbiased but imprecise because of the smaller sample"], "answer": 2, "why": "Reaching procurement is a collider between POC and urgency and a mediator of the POC effect. Filtering rows on it is conditioning on it."}, {"q": "With urgency now logged, several adjustment sets are valid. You may add 'sales-engineer capacity' (affects only whether a POC happens) and 'incumbent competitor' (affects only whether the deal is won). Which do you add?", "options": ["Both, since more pre-treatment controls are safer", "Sales-engineer capacity only, since it predicts treatment", "Neither, because the minimal set is always the most precise", "Incumbent competitor only: it reduces outcome noise, while the capacity variable removes useful treatment variation and would amplify any remaining confounding"], "answer": 3, "why": "Causes of the outcome improve precision. Causes of treatment only (instruments) reduce it and amplify residual bias. Minimal sets are valid but often not the most efficient."}, {"q": "Your DAG passes every conditional-independence test it implies on 6,000 opportunities. What can you conclude?", "options": ["No latent confounders exist", "The DAG is correct", "The DAG is not refuted by the checks it exposes; a different DAG that licenses a different, wrong analysis may pass the same tests, so the key assumptions still need domain argument", "The backdoor adjustment set the DAG implies is valid"], "answer": 2, "why": "Data can refute a DAG but not confirm it. In the module a false DAG passes all 20 of its tests, and the assumption that matters most, no unblocked latent confounder, is not among the testable implications."}]}, {"id": 4, "part": "Part II · Estimation", "title": "Bayesian estimation of causal effects", "file": "04_bayesian_causal_estimation.py", "case": "Onboarding's effect on renewal and NRR, with a posterior", "data": ["simulated SaaS"], "objectives": ["Explain why a regression coefficient is a variance-weighted average of stratum effects and not the ATE, and predict when the two differ", "Estimate ATE, ATT, ATU and CATE by g-computation with a Bayesian logistic model, using pm.Data, pm.set_data and sample_posterior_predictive, and pm.do on a generative model", "Partially pool segment effects and encode past experiments as priors on the effect, and know when each matters", "Diagnose overlap, compute IPW and doubly robust estimates, and explain why extreme weights hurt", "Run DoWhy estimators and the refuter battery on the same estimand, and translate a posterior into expected renewals and ARR with uncertainty"], "key_idea": "Once the estimand is identified, do not ask a coefficient to be the answer: fit an outcome model, predict every account under treatment and under control, and average the difference over the population the decision is about. One Bayesian fit then gives a posterior for ATE, ATT, ATU and any segment effect, and that posterior converts directly into renewals and dollars.", "quiz": [{"q": "The CFO is deciding whether to extend onboarding to accounts that have not had it. CS chose the first wave by targeting low-usage accounts, where the program works best. Which estimand does her decision need?", "options": ["The onboarding coefficient from a regression with controls", "The ATU (the effect on the not-yet-onboarded accounts), which will be smaller than the ATT here", "The ATT, because it measures what the program achieved", "The ATE, because it is the standard causal effect"], "answer": 1, "why": "The decision concerns the untreated accounts. Because the treated were selected where effects are largest, the ATT overstates what extension would deliver."}, {"q": "A correctly adjusted regression gives an onboarding coefficient of 4 points. Effects are 14 points in SMB (10% treated) and 2 points in Enterprise (50% treated), with equal-sized segments. Why is the coefficient far from the ATE of 8?", "options": ["The regression is missing a confounder", "OLS always estimates the ATT, not the ATE", "OLS weights strata by size times p(1-p), so it mostly reports the segment where treatment is closest to a coin flip", "The sample is too small for OLS to converge"], "answer": 2, "why": "With heterogeneous effects, a single treatment coefficient is a treatment-variance-weighted average. Nothing is confounded; the estimator is answering a different question."}, {"q": "Your propensity scores for onboarded accounts pile up near 0.98 and the largest IPW weight is 150. Outcome regression still gives a tight interval. What should you conclude?", "options": ["The data contain almost no comparable untreated accounts in that region, so the regression's precision comes from extrapolating its functional form; restrict the population or state the dependence on the model", "Use the regression estimate, since it is more precise", "Positivity cannot be assessed from data, so proceed", "Clip the weights at 10 and report the IPW estimate as unbiased"], "answer": 0, "why": "Extreme weights reveal poor overlap. The regression hides the same problem by extrapolating. Clipping trades variance for bias by changing the target population."}, {"q": "The placebo-treatment, random-common-cause and data-subset refuters all pass for your estimate. What have you learned?", "options": ["The DAG is correct", "The estimator is stable and is not manufacturing effects; nothing about whether an unmeasured confounder exists", "There is no unobserved confounding", "The adjustment set is valid"], "answer": 1, "why": "Those refuters test statistical behaviour. A permuted treatment is unrelated to every confounder, measured or not, so passing cannot validate the causal assumption. Only sensitivity analysis speaks to hidden confounding, and it answers how strong it would need to be."}]}, {"id": 5, "part": "Part II · Estimation", "title": "Fourth down", "file": "05_fourth_down_nfl.py", "case": "What does going for it do to win probability?", "data": ["real NFL"], "objectives": ["Write a causal query on real data precisely: treatment contrast, modelled outcome, population, ATT vs ATU", "Draw the DAG with what the coach saw and the data did not, and name the backdoor paths left open", "Find the region of common support with a propensity score and restrict the estimand to it", "Validate a Bayesian g-computation pipeline on a semi-synthetic copy of the real data before using the real outcome", "Stress the result with a negative control, a placebo, a model-free outcome and a sensitivity analysis stated in football terms"], "key_idea": "With no answer key, discipline replaces it: restrict to where both actions occur, prove the estimator on a planted effect, then try to break the result. 'Coaches are too conservative' is a claim about the kicks (ATU), which is exactly the estimand most exposed to what the coach knew.", "quiz": [{"q": "Your model returns an effect of going for it on 4th and 12 from your own 20, where 19 of roughly 2,300 decisions in the data were attempts. What should you do with that number?", "options": ["Collect more covariates so the model can adjust better", "Report it with its posterior interval, since the interval reflects the small sample", "Trust it if MCMC diagnostics pass", "Discard it and narrow the population to situations where both actions occur"], "answer": 3, "why": "Positivity fails there, so the estimate is extrapolation from short-yardage plays. Neither the interval nor the diagnostics flag that; the fix is to change the question."}, {"q": "The pipeline recovers a planted effect on semi-synthetic data (real rows, simulated outcome). What does that license?", "options": ["That the DAG is correct", "That the win probability model is accurate", "That, given a valid adjustment set, the estimator and sample can find an effect of this size", "That the real estimate is unconfounded"], "answer": 2, "why": "The simulated outcome depends only on what you put in it, so the test validates the estimator and cannot validate the adjustment set. Planting a hidden confounder biases the estimate with no warning from the fit."}, {"q": "A columnist says coaches are too conservative on fourth down. Which estimate does that claim need, and why is it the fragile one?", "options": ["ATT, because kicks are measured with error", "ATT, because attempts are noisy", "ATU: it imputes what kicked plays would have earned as attempts from plays the coach chose to attempt, which may have had better conversion chances", "ATE, because it covers everyone"], "answer": 2, "why": "A coach with perfect judgment has a large ATT and should change nothing. The claim concerns the kicks, and their go-outcome is borrowed from attempts selected on the coach's private read."}, {"q": "After adjusting for the situation, going for it 'predicts' the offence's EPA earlier in the same game. Adding that variable to the model leaves the effect unchanged. What do you conclude?", "options": ["The estimate is now proven unconfounded", "The negative control was badly chosen and should be ignored", "Coaches select on something beyond the recorded situation; this proxy carries little bias, but the unmeasured read of the specific play is still open", "The effect estimate is invalid and should be withdrawn"], "answer": 2, "why": "A failed negative control shows selection exists. Bias also needs the selected-on variable to move the outcome, which this proxy does not; that clears the proxy, not the latent cause behind it."}]}, {"id": 6, "part": "Part II · Estimation", "title": "Hierarchical models for skill", "file": "06_hierarchical_skill_pga_nfl.py", "case": "Strokes-gained skill, course fit, and QB versus coach", "data": ["simulated PGA", "real NFL"], "objectives": ["Model skill as a correlated vector with an LKJ prior and say how much to regress a player with few rounds, by category", "Add varying slopes (course fit) and an aging curve to a skill model, re-centring it so it samples well", "Recognise the cut as a collider and keep it out of the adjustment set", "Turn a posterior over skills into matchup and tournament win probabilities", "Fit crossed QB and coach effects, read what the posterior can and cannot separate, and state the assumptions a causal reading needs"], "key_idea": "Partial pooling tells you how much to believe a small sample, and it differs sharply by skill: little regression off the tee, a lot on the greens. Crossed effects pin down the pairing and not the split unless people move, and the split is description unless the moves are as good as random.", "quiz": [{"q": "You want each golfer's true skill and your export has a made_cut column that strongly predicts round 1-2 scoring. Should you adjust for it?", "options": ["Only if you also adjust for the weekend rounds", "No. Making the cut is caused by the rounds you are modelling; conditioning on it makes weak players look better than they are", "Yes, but only as a random effect", "Yes, it explains a lot of variance, so it sharpens the skill estimates"], "answer": 1, "why": "made_cut is a descendant of the outcome. Conditioning on it opens skill -> score <- luck: among those who made the cut, weaker players needed more luck. Use all rounds and do not condition on the cut."}, {"q": "A rookie has gained +1.2 strokes per round putting and +1.2 off the tee over 12 rounds. Which is the better bet to persist?", "options": ["Putting: it is the most important part of scoring", "Off the tee: players differ more there relative to round-to-round noise, so far less of it regresses", "Both equally: the sample size is the same", "Neither: 12 rounds is too few to say anything"], "answer": 1, "why": "The weight on a player's own data is tau^2/(tau^2 + sigma^2/n). Putting has a small skill spread and large noise, so about 60% regresses after 12 rounds, against about 30% off the tee."}, {"q": "In a crossed QB + coach model, a quarterback who has played for one coach shows a posterior correlation of -0.77 between his effect and his coach's. What does that tell you?", "options": ["The model failed to converge", "The data constrain their sum but not the split; the reported split comes from the prior's league-wide variance ratio", "The QB and coach work against each other", "The coach effect should be dropped from the model"], "answer": 1, "why": "With no movement, only the pairing is identified. Each draw that credits the QB more credits the coach less. The split reflects variance components learned from other pairings, applied by exchangeability."}, {"q": "A GM reads the table as: 'if the coach leaves we keep the QB's share of the offense.' What must be true for that reading to hold?", "options": ["There must be at least 1,000 dropbacks per quarterback", "The model must pass posterior predictive checks", "The coach effect's interval must exclude zero", "Effects must be additive and moves between coaches must be unrelated to anything else that drives performance, such as roster changes or prior luck"], "answer": 3, "why": "That is an intervention claim. It needs no QB-coach interaction and exogenous mobility. In the NFL, QBs move after performance changes and rosters and schemes move with coaches, so the assumption is doubtful and the split is description."}]}, {"id": 7, "part": "Part III · Designs without an experiment", "title": "Difference-in-differences and synthetic control", "file": "07_did_synthetic_control.py", "case": "A pricing change rolled out by region; an NFL coaching change", "data": ["simulated SaaS", "real NFL"], "objectives": ["State the ATT and write parallel trends as an untestable claim about a counterfactual; explain why DiD is identification by functional form where overlap is absent", "Fit Bayesian DiD with unit and time effects in PyMC and read event-study leads and lags without treating a clean pre-period as proof", "Explain why two-way fixed effects fails under staggered adoption with heterogeneous effects, and fix it with cohort-by-time effects aggregated with chosen weights", "Build a Bayesian synthetic control with Dirichlet weights, report a counterfactual path and cumulative effect with uncertainty, and refute it with prior sensitivity and placebo-in-space", "Recognise treatment triggered by a recent bad run (Ashenfelter's dip) and say what remains unidentified"], "key_idea": "DiD and synthetic control trade unmeasured confounding for an assumption about how treated units would have moved without treatment; pre-period data can make that assumption more or less believable but cannot prove it. Both give effects on the units that were chosen, not on the ones you might treat next.", "quiz": [{"q": "An event study for a pricing change shows eleven pre-launch leads whose intervals all include zero. What does this license you to say?", "options": ["The treated and control regions have the same baseline conversion", "Parallel trends holds, so the DiD estimate is unbiased", "Large pre-existing differential trends are unlikely, but a small drift or a shock that began at launch could still bias the estimate", "The effect is constant over time since launch"], "answer": 2, "why": "Leads test the pre-period only and have low power: in the module a drift too small to flag any lead still biases the ATT by about 29%. Parallel trends is a claim about the post-period counterfactual."}, {"q": "A plan rolled out in three waves; the first wave's effect is large and still growing. You run one regression with region and month fixed effects and a single treatment dummy. What should you expect?", "options": ["An estimate biased upward, because early adopters get the most weight", "An unbiased estimate with a wider interval", "An unbiased estimate of the ATT, because fixed effects absorb the timing", "An estimate biased toward zero, because already-treated regions with rising outcomes serve as controls for later waves"], "answer": 3, "why": "TWFE's implicit weights nearly zero out the early cohort's late months and it uses treated-versus-already-treated comparisons, subtracting effect growth as if it were trend. Cohort-by-time effects aggregated with chosen weights fix it."}, {"q": "One region launched a plan. It was growing faster than the average region for three years before launch. Fifteen untreated regions are available. Which design do you prefer, and what must you check first?", "options": ["Synthetic control; check that a weighted mix of donors tracks the region over the long pre-period and that the region is inside the donors' range", "Before/after in the treated region; check for seasonality", "DiD against the donor average; check that the last two pre-launch months look similar", "Backdoor adjustment for region; check overlap"], "answer": 0, "why": "Different pre-trends break parallel trends with the donor average. Synthetic control can match unit-specific responses to common shocks, but only by interpolation with a long pre-period."}, {"q": "Six NFL teams fired their coach mid-season, and offensive EPA per play rose afterwards relative to other teams. The two games just before each firing were far below the same teams' earlier form. What is the right reading?", "options": ["The firing caused the improvement, since other teams control for league-wide trends", "The firing had no effect, since the interval includes zero", "The dip shows anticipation, so move the treatment date two games earlier and rerun DiD", "Most of the rebound is what mean reversion predicts; exclude or model the dip, compare with teams that had the same slump and kept their coach, and report that the coach effect is not separately identified"], "answer": 3, "why": "Treatment was triggered by a transient bad run, so the pre-period baseline is biased low and parallel trends fails by construction. The data cannot show a zero effect either, and the firing is bundled with other changes."}]}, {"id": 8, "part": "Part III · Designs without an experiment", "title": "Instruments, discontinuities and the front door", "file": "08_iv_rd_frontdoor.py", "case": "An email nudge, a lead-score cutoff, a tee-time draw", "data": ["simulated SaaS", "simulated PGA"], "objectives": ["State relevance, independence, exclusion and monotonicity on a DAG, estimate a LATE by Wald/2SLS and with a joint Bayesian model with correlated errors, and describe the compliers", "Diagnose a weak instrument and a broken exclusion restriction, and say 'unusable here' when the interval says so", "Run a regression discontinuity as a local experiment with a Bayesian local linear model, bandwidth sensitivity, covariate balance and a density check", "Derive the front-door formula step by step, estimate it by plug-in and with pm.do, and explain why its assumptions rarely hold", "Use DoWhy to return backdoor, IV and front-door estimands, and tell a valid natural experiment from an instrument that breaks under selection"], "key_idea": "IV, RD and the front door each buy identification under latent confounding with a structural assumption the data cannot check, and each pays with a narrower estimand: compliers, units at the cutoff, or a fully mediated effect. Read what is identified before you read the estimate.", "quiz": [{"q": "A randomised email raises workshop attendance by 37 points and the IV estimate of the workshop's effect on conversion is +20 points. The CMO wants to make the workshop mandatory for every trial. What does the estimate license?", "options": ["Nothing, because IV estimates are always biased toward OLS", "A forecast for people an invitation would move; it says nothing about never-takers, so it does not give the mandate's effect", "A forecast of +7.5 points for all trials under the mandate", "A forecast of +20 points for all trials under the mandate"], "answer": 1, "why": "The LATE is the effect among compliers. A mandate also treats never-takers, whose effect this design cannot identify; in the module it is about half the compliers' effect."}, {"q": "An instrument has a first stage of 1.7 points and the posterior interval for the effect runs from -0.28 to +0.72 on a probability scale, with clean sampler diagnostics. What do you report?", "options": ["That the effect is probably positive because most of the interval is above zero", "The OLS estimate instead, since it is more precise", "The posterior mean, since the diagnostics pass", "That this instrument cannot answer the question, and that a stronger encouragement is needed"], "answer": 3, "why": "Healthy diagnostics mean the posterior is a correct summary of very little information. A huge interval means unusable here; precision from a confounded estimator is not a substitute."}, {"q": "A regression discontinuity at a lead score of 60 gives a clean +12 point effect of SDR outreach. The density of leads is 34% higher just above 60 than just below, and inbound share also jumps at 60. What follows?", "options": ["Leads are being sorted across the cutoff, so the two sides are not comparable and the estimate should not be reported as causal", "The estimate is fine; narrow the bandwidth to reduce the problem", "Adjust for inbound share and report the adjusted jump", "The estimate is conservative, because sorted leads dilute the effect"], "answer": 0, "why": "RD rests on continuity at the cutoff. A density jump and a pre-treatment covariate jump are evidence of manipulation, and narrowing the bandwidth makes the sorted leads a larger share of the window."}, {"q": "Tee-time waves are randomly drawn. You want to use draw luck as an instrument for rounds 1-2 score to estimate its effect on weekend score. What is the main problem?", "options": ["The draw is not relevant, because weather effects are small", "Weekend scores exist only for players who made the cut, and the cut is a collider between draw luck and skill, so the instrument is no longer independent in the sample you can use", "Exclusion fails, because Thursday's weather directly affects Saturday's score", "There is no problem; randomisation guarantees validity"], "answer": 1, "why": "Conditioning on made_cut opens a path from the instrument to skill. The draw remains a valid experiment for outcomes recorded on the whole field, such as making the cut."}]}, {"id": 9, "part": "Part III · Designs without an experiment", "title": "Heterogeneous effects and uplift", "file": "09_heterogeneous_effects_uplift.py", "case": "Which deals should get the sales play?", "data": ["simulated SaaS"], "objectives": ["State a CATE as an estimand and say what identifies it in every stratum (backdoor set, pre-treatment conditioning, positivity)", "Show why ranking by predicted win probability is the wrong targeting rule and measure the loss against an uplift ranking", "Estimate CATEs with a regularised Bayesian interaction model and a hierarchical model with varying treatment effects by segment and rep", "Estimate CATEs with S, T, X, DR learners and double ML in EconML, alone and through DoWhy, and know which give intervals", "Evaluate CATE models on a randomised holdout with uplift curves and calibration by CATE bin, and against simulator truth", "Turn a CATE posterior into a policy: treat if P(uplift x value > cost) is high, report policy value with an interval, and use partial pooling against subgroup hunting"], "key_idea": "Targeting needs the effect of the action on each unit, not a prediction of the outcome: the deals most likely to win are mostly sure things, and some are sleeping dogs. A CATE is still a rung-2 quantity, so every subgroup you report needs the same identification as the ATE plus treated and untreated units inside it.", "quiz": [{"q": "RevOps has an accurate win-probability score. The CRO wants the costly sales play on the 300 highest-scored deals. What is the strongest objection?", "options": ["Win probability should be replaced by expected deal value before ranking", "300 deals is too small a sample to see an effect", "The score ranks by P(win), and the play pays where it changes P(win); high scorers are mostly deals that win anyway, and some may be harmed", "The score is probably overfit and should be re-validated on a holdout first"], "answer": 2, "why": "Predicted outcome is a rung-1 quantity; the decision needs the effect of the play (rung 2). In the module, ranking by win probability did worse than random selection."}, {"q": "An analyst reports 'the play works best on deals that booked more than $100k'. Why is this not a valid CATE?", "options": ["Deal value is continuous and CATEs require categorical subgroups", "Booked value is correlated with segment, which is already in the model", "Booked value is zero for lost deals, so it is downstream of the outcome; conditioning on it selects on the result of the treatment", "The subgroup is too small for a stable estimate"], "answer": 2, "why": "CATE subgroups must be defined by pre-treatment variables. Conditioning on a descendant of treatment or outcome breaks identification; use expected deal size at qualification instead."}, {"q": "A per-rep table of the play's effect ranges from -36 to +37 points across 40 reps, and several are 'significant'. The hierarchical model puts the between-rep sd at about 0.2 on the logit scale. What does this license?", "options": ["Apply a Bonferroni correction and act on whichever reps remain significant", "Treat the extreme reps as hypotheses to investigate; most of the spread is noise and segment mix, and the pooled estimates are the ones to rank on", "Coach the bottom five reps, since their effects are significantly negative", "Conclude reps do not differ at all in how they run the play"], "answer": 1, "why": "With 40 noisy subgroups the extremes are exaggerated by selection. Partial pooling corrects the estimates themselves; a multiplicity correction only widens intervals around still-exaggerated estimates."}, {"q": "You have no randomised holdout. You evaluate your uplift model with a Qini curve built from held-out observational deals using inverse-propensity weights, and it looks excellent. What can you conclude?", "options": ["The model ranks well if the adjustment set is right; the evaluation shares the model's untestable assumption, so a hidden confounder would flatter both", "The model's CATEs are calibrated, because Qini measures calibration", "Nothing, because Qini curves require randomised data by definition", "The model is validated, because the evaluation used held-out data"], "answer": 0, "why": "Held-out data guards against overfitting, not against confounding. An observational evaluation inherits the same backdoor assumption as the model; a small randomised holdout is what removes it."}]}, {"id": 10, "part": "Part III · Designs without an experiment", "title": "Marketing mix models and incrementality", "file": "10_mmm_incrementality.py", "case": "What did each channel add to pipeline?", "data": ["simulated SaaS"], "objectives": ["Draw the DAG an MMM assumes, including latent demand and spend-follows-demand arrows, and say which channel effects are identified", "Write geometric adstock and saturation in PyTensor and build the MMM by hand in PyMC with priors set by prior predictive checks on contribution share and ROAS", "Decompose pipeline into channel contributions and report ROAS and marginal ROAS as posteriors", "Diagnose demand-driven over-credit of paid search and fix it with a DAG-justified proxy control and with lift-test calibration", "Analyse a geo holdout test with a Bayesian difference-in-differences and feed its estimate into the MMM as a likelihood term", "Read non-identifiability from the posterior (collinear channels, flat spend, the adstock/saturation ridge) and make a budget reallocation as a decision under uncertainty without extrapolating"], "key_idea": "An MMM is a causal model whether or not anyone says so, and its ROAS is only as good as its DAG: spend that follows demand gets credit for demand, and neither fit statistics nor MCMC diagnostics will show it. Experiments are narrow and unbiased; use them to calibrate the model, and treat spend variation as the experiment the model runs on.", "quiz": [{"q": "Your MMM fits well, passes every MCMC diagnostic and posterior predictive check, and gives paid search a ROAS of 7. Most search spend is pay-per-click on branded keywords. What should you conclude?", "options": ["The model needs more years of data to separate search from demand", "The ROAS is reliable because the diagnostics and predictive checks passed", "The ROAS is too high because the saturation prior is too loose", "Little about the ROAS: search spend rises with demand, which also creates pipeline directly, so the model can predict well while crediting search with demand"], "answer": 3, "why": "Fit and diagnostics are about prediction and computation. Confounding by latent demand is an identification problem; more of the same data does not remove it, and only the DAG flags it."}, {"q": "To control for demand, a colleague suggests adding Northwind's own branded search volume to the MMM. Social and event spend are known to raise branded search. What happens?", "options": ["It removes the demand confounding for every channel, since it tracks demand closely", "It creates collider bias for paid search only", "It has no effect on the channel estimates, only on the baseline", "It is a mediator for social and events, so controlling for it strips credit from those channels"], "answer": 3, "why": "A demand control must be something marketing cannot move. A brand metric that upper-funnel spend raises sits on the causal path, and conditioning on it blocks part of the effect you want."}, {"q": "A 12-week geo holdout that switched paid search off in half of the regions gives an incremental ROAS of 3.1 with a standard error of 0.7. The CMO wants to double search spend. What does the test license?", "options": ["Cutting search, because 3.1 is far below the MMM's estimate of 7", "Nothing, because the standard error is too large", "Doubling the budget, since ROAS is well above 1", "That search is clearly incremental at current spend on average; it does not measure the return on additional dollars, which is lower and depends on an unobserved part of the curve"], "answer": 3, "why": "Switching a channel off measures average ROAS at the tested spend level. The doubling decision needs marginal ROAS beyond observed spend, which calls for an upward test rather than extrapolating a saturation curve."}, {"q": "Social and webinar budgets have moved together for three years. The MMM gives each a wide ROAS interval, and their posterior contributions are negatively correlated. Finance asks which one to cut. Best response?", "options": ["Tighten the priors until the intervals separate", "Drop one of the two channels from the model to remove the collinearity", "The data identifies their combined contribution but not the split; decline to rank them and propose alternating their budgets so the next fit can", "Cut the one with the lower posterior mean ROAS"], "answer": 2, "why": "Collinear spend means the likelihood constrains only the sum. Tighter priors or dropping a channel produce a confident answer that comes from the analyst rather than the data; variation by design is what fixes it."}]}, {"id": 11, "part": "Part IV · Counterfactuals and decisions", "title": "Structural causal models and counterfactuals", "file": "11_scm_counterfactuals.py", "case": "Would this account have renewed? Would they have won had they gone for it?", "data": ["simulated SaaS", "real NFL"], "objectives": ["Show why a rung-3 question needs more than a DAG or an experiment: two SCMs with identical observational and interventional distributions and different counterfactuals", "Write an SCM as assignment functions plus exogenous noise, and run abduction, action, prediction in PyMC with pm.observe, pm.sample and pm.do", "Define the probabilities of necessity and sufficiency, bound them from experimental plus observational data, and state what monotonicity adds", "Rank churned accounts by the probability onboarding would have saved them, and explain why that differs from churn risk and from CATE", "Separate decision regret (rung 2) from the outcome counterfactual (rung 3) and report the latter as a range"], "key_idea": "A counterfactual about one unit is always data plus an assumption about how its unmeasured part behaves in the other world. Report the bounds the data supports, the point value the assumption adds, and grade decisions on rung 2, not on how they turned out.", "quiz": [{"q": "A flawless A/B test shows onboarding raises renewal from 60% to 72%. The VP asks what share of onboarded accounts that renewed did so because of onboarding. What can you say?", "options": ["Nothing at all without account-level features", "Exactly 12%", "Only a range; 17% is the answer if onboarding never causes churn, and the true share can be much higher if it harms some accounts", "Exactly 12/72, about 17%"], "answer": 2, "why": "The experiment fixes the two marginals and leaves the share of accounts harmed free. Monotonicity sets that share to zero and gives the lower bound as the answer; without it the data supports only bounds."}, {"q": "For a post-mortem you want the churned, not-onboarded accounts that onboarding would most likely have saved. Which ranking do you use?", "options": ["Lowest pre-period usage", "Highest CATE divided by churn risk, the probability of sufficiency", "Highest CATE", "Highest predicted churn risk"], "answer": 1, "why": "Conditioning on the fact that the account churned divides the effect by the churn risk. High-risk churners were mostly lost causes; the misses are accounts that were close to renewing. CATE is the right score for next year's targeting, before outcomes exist."}, {"q": "Your model for a continuous outcome is Y := f(X) + N with one noise term. What have you assumed that no experiment can check?", "options": ["That the treatment effect is positive", "That N is normally distributed", "That X is randomised", "That each unit's noise is identical in the treated and untreated worlds, so units keep their rank"], "answer": 3, "why": "A single N fixes the cross-world noise correlation at 1. Experiments identify each world's distribution separately and say nothing about that correlation, which is what determines an individual's counterfactual."}, {"q": "A team punted with an 82% win probability and lost. A sound analysis says going for it had an expected win probability of 86%. What follows?", "options": ["They would probably have won had they gone for it", "Nothing, because the outcome is known", "The punt caused the loss", "The punt was the slightly worse decision; whether they would have won by going is a separate question whose answer depends on how much of the game's luck carries across worlds"], "answer": 3, "why": "Decision regret is a rung-2 quantity and does not depend on the result. The outcome counterfactual is rung 3: with shared rest-of-game luck it is about 0.39, with fresh luck 0.86, and the data cannot choose between them."}]}, {"id": 12, "part": "Part IV · Counterfactuals and decisions", "title": "Sensitivity analysis and Bayesian decisions", "file": "12_sensitivity_decisions.py", "case": "Should the CFO fund the program for everyone?", "data": ["simulated SaaS"], "objectives": ["Quantify how strong a hidden confounder must be to overturn an estimate: omitted-variable bias, robustness value and benchmarks by hand, then with DoWhy", "Put the hidden confounder in a Bayesian model and explain why its posterior equals its prior and what that does to the effect", "Run routine assumption checks: negative control outcomes and exposures, placebos, measurement-error models, missing-outcome sensitivity", "Turn a posterior into a decision in dollars: expected utility, asymmetric loss, EVPI, the value of a randomised pilot, and a targeting policy", "Write a one-page causal report for executives: decision, estimand, assumptions, what would change the answer"], "key_idea": "Every observational estimate carries a sensitivity prior; the standard analysis just sets it to 'no hidden confounding'. State yours, then choose the action with the highest posterior expected utility. Significance is not an input, and an experiment is worth exactly as much as its chance of changing the decision.", "quiz": [{"q": "Your adjusted estimate has t = 11 and a robustness value of 16%. The only measured covariate is a weak one, and a hidden confounder three times as strong would move the estimate by about a tenth. What does this license?", "options": ["Nothing, because sensitivity analysis is uninformative without an experiment", "The effect is robust to unmeasured confounding", "The effect is real because t is large", "Only that a confounder would need to explain about 16% of the leftover variance of both treatment and outcome to erase it; whether one exists is a domain question the benchmark cannot answer"], "answer": 3, "why": "Sensitivity analysis says how much confounding it would take, not how much there is. If the strongest driver of the outcome is the unmeasured one, benchmarking against weak measured covariates is falsely reassuring. In the module this estimate is half the truth."}, {"q": "You add a latent confounder U to a Bayesian outcome model with priors on its links to treatment and outcome. After fitting 4,000 accounts, the posterior for the two links looks the same as the prior. What should you conclude?", "options": ["The sampler failed", "There is no hidden confounding in the data", "The model is not identified in that direction: the data cannot inform those parameters, so the widened effect interval reflects the prior and will not shrink with more rows", "You need more informative priors so the data can update them"], "answer": 2, "why": "The likelihood depends on the effect and the bias only through their sum. Only different data narrows it: an experiment, an instrument, or a measurement of the confounder."}, {"q": "Enterprise onboarding has a clearly non-zero effect of about 4 NRR points, but at the current cost its expected net value is negative with a 30% chance of being positive. SMB has a large positive expected net value with near certainty. Where, if anywhere, should you run a randomised pilot?", "options": ["Neither, since both effects are statistically significant", "SMB, because the effect is largest there", "Both, to confirm the observational estimates", "Enterprise, because that is where a result could change the action and the stakes are high; in SMB no plausible result changes the decision"], "answer": 3, "why": "The value of information comes from the chance that it changes the decision, times what is at stake. EVPI and EVSI are near zero for SMB and large for Enterprise."}, {"q": "A colleague validates a propensity-matched estimate by showing that a permuted-treatment placebo gives zero and that adding a random covariate leaves the estimate unchanged. What have they shown?", "options": ["The backdoor assumption holds", "The estimator and code behave sensibly; nothing about missing confounders, since permuting treatment destroys the confounding along with the effect", "The effect generalises to untreated accounts", "There is no selection bias"], "answer": 1, "why": "Those refuters test the pipeline. Evidence about hidden confounding needs a negative control that shares the hidden causes, a sensitivity analysis with a defensible benchmark, or a different design."}]}, {"id": "A", "part": "Capstones", "title": "A causal question from your own work", "file": "capstone_work.py", "case": "Your question, your data, the five steps", "data": ["your data"], "objectives": ["Triage a business question to a rung and a design, and state it as an estimand tied to a decision", "Build a DAG from an interview about what decision-makers see that the warehouse does not, and pass or fail an explicit identification gate", "Prove the estimator on synthetic data with your DAG's structure before touching the real outcome", "Estimate with a Bayesian model, run a refutation and sensitivity battery, and write a decision memo"], "key_idea": "Do the steps in order and stop when identification fails: more rows never fix a missing arrow. Earn trust in the estimator on simulated data first, so that any surprise on real data is about assumptions and not code.", "quiz": [{"q": "Your DAG interview reveals that reps offer discounts based on a gut read of the buyer's urgency, which is not recorded and plainly affects win rate. The backdoor gate turns red. What is the right next move?", "options": ["Proceed and note the limitation in a footnote", "Add every available CRM field to the adjustment set to compensate", "Remove the urgency node, since you have no data for it", "Stop estimating by adjustment; look for a proxy with known reliability, an instrument such as rep leniency, or an experiment, or report that it is not answerable with these data"], "answer": 3, "why": "Non-identification is not cured by more controls or a friendlier graph. The identification output tells you what to collect or which design to switch to."}, {"q": "In the simulate-first step your estimator's interval misses the known effect on data generated from your own DAG, across several seeds. What does that tell you?", "options": ["The DAG is wrong", "There is a bug or a bad adjustment set in the estimator itself, found before any real data or credibility was spent", "You need a larger real sample", "The real effect is probably zero"], "answer": 1, "why": "Under the simulation every assumption holds by construction, so a miss can only come from the estimator or the adjustment set. That is why you debug there first."}]}, {"id": "B", "part": "Capstones", "title": "A causal question in sports", "file": "capstone_sports.py", "case": "Early-down passing, a coaching change, or the tee-time wave", "data": ["real NFL", "simulated PGA"], "objectives": ["State a sports question as an estimand and say what the estimate does not cover", "Draw the DAG with what the play-caller, owner or tee-sheet saw, and name the weakest link in the identification argument", "Improve a working but flawed baseline: likelihood, pre-period fit, uncertainty, placebo and negative-control checks", "Self-grade against a rubric that scores the argument and the checks, not the number"], "key_idea": "A first estimate is a starting point with named flaws. On real sports data there is no answer key, so the work is judged by whether each step (estimand, DAG, identification, validation, refutation) survives a hostile reader.", "quiz": [{"q": "A synthetic control for a team that changed head coach gives a tight interval around a small effect, but the synthetic series sits 0.11 EPA per play above the team throughout the pre-period. What should you do with the estimate?", "options": ["Discard it as a counterfactual: a control that does not match the pre-period is not one. Fix the level (intercept or better donors), add post-period noise, and run placebos across donors", "Report it; the interval is tight", "Report the raw before/after change instead, since it is model-free", "Average it with the raw before/after change"], "answer": 0, "why": "Synthetic control stands on pre-period fit. A level gap means the weights describe a league-average team, and a tight interval from weight uncertainty alone ignores game noise. The raw change is contaminated by regression to the mean."}, {"q": "Tee-time wave is randomly drawn and its effect averages zero across tournaments, but is around half a stroke in a given round. How should a pre-tournament forecast use it before the draw and weather are known?", "options": ["Add a fixed afternoon bonus", "Ignore it entirely, since the mean effect is zero", "Leave means alone, but account for it in the predictive variance and within-wave correlation, and adjust past rounds for wave luck when estimating skill", "Condition on players who made the cut to remove wave effects"], "answer": 2, "why": "A zero-mean, high-variance effect modifier does not move the expected score but does move the spread and correlation of outcomes, and it adds avoidable noise to skill estimates. Conditioning on the cut is a collider."}]}]</script>
+<script>
+(function () {
+  "use strict";
+  var MODULES = JSON.parse(document.getElementById("module-data").textContent);
+  var KEY = "causal-bayes-fieldbook-v1";
+  var store = { done: {}, quiz: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); store.done = p.done || {}; store.quiz = p.quiz || {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === "text") n.textContent = attrs[k]; else if (k === "class") n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  /* ---------- syllabus ---------- */
+  function renderProgress() {
+    var n = MODULES.filter(function (m) { return store.done[m.id]; }).length;
+    document.getElementById("pbar").style.width = (100 * n / MODULES.length) + "%";
+    document.getElementById("ptext").textContent = n + " of " + MODULES.length + " complete";
+  }
+  function renderQuiz(m) {
+    var wrap = el("div", { class: "quiz" });
+    (m.quiz || []).forEach(function (q, qi) {
+      var qid = m.id + ":" + qi, why = el("div", { class: "why" }), opts = el("div", { class: "opts" });
+      function paint() {
+        var pick = store.quiz[qid];
+        Array.prototype.forEach.call(opts.children, function (b, i) {
+          b.className = pick === undefined ? "" : (i === q.answer ? "ok" : (i === pick ? "no" : ""));
+        });
+        why.textContent = pick === undefined ? "" : ((pick === q.answer ? "Correct. " : "Not that one. ") + q.why);
+      }
+      q.options.forEach(function (o, i) {
+        var b = el("button", { type: "button", text: o });
+        b.addEventListener("click", function () { store.quiz[qid] = i; save(); paint(); });
+        opts.appendChild(b);
+      });
+      wrap.appendChild(el("div", { class: "q" }, [el("p", { text: (qi + 1) + ". " + q.q }), opts, why]));
+      paint();
+    });
+    return wrap;
+  }
+  function renderSyllabus() {
+    var host = document.getElementById("parts"), parts = [];
+    MODULES.forEach(function (m) { if (parts.indexOf(m.part) < 0) parts.push(m.part); });
+    parts.forEach(function (part) {
+      var box = el("div", { class: "part" }, [el("h3", { text: part })]);
+      MODULES.filter(function (m) { return m.part === part; }).forEach(function (m) {
+        var d = el("details", { class: "mod" + (store.done[m.id] ? " done" : ""), id: "m-" + m.id });
+        var chips = el("div", { class: "chips" });
+        (m.data || []).forEach(function (c) { chips.appendChild(el("span", { class: "chip" + (/real/i.test(c) ? " real" : ""), text: c })); });
+        var doneChip = el("span", { class: "chip done", text: "done" }); doneChip.hidden = !store.done[m.id]; chips.appendChild(doneChip);
+        d.appendChild(el("summary", null, [el("span", { class: "n", text: String(m.id).length < 2 && !isNaN(m.id) ? "0" + m.id : String(m.id) }),
+          el("span", { class: "t" }, [el("b", { text: m.title }), el("span", { text: m.case })]), chips]));
+        var body = el("div", { class: "body" });
+        if (m.key_idea) body.appendChild(el("p", { class: "key", text: m.key_idea }));
+        if (m.objectives && m.objectives.length) {
+          var ul = el("ul"); m.objectives.forEach(function (o) { ul.appendChild(el("li", { text: o })); }); body.appendChild(ul);
+        }
+        var cmdText = "uv run marimo edit notebooks/" + m.file;
+        var copy = el("button", { type: "button", class: "ghost", text: "Copy command" });
+        copy.addEventListener("click", function () {
+          var ok = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy command"; }, 1400); };
+          try { navigator.clipboard.writeText(cmdText).then(ok, function () { copy.textContent = "Select and copy the text"; }); } catch (e) { copy.textContent = "Select and copy the text"; }
+        });
+        var tick = el("button", { type: "button", class: "act" });
+        function paintTick() { tick.textContent = store.done[m.id] ? "Mark as not done" : "Mark module complete"; d.classList.toggle("done", !!store.done[m.id]); doneChip.hidden = !store.done[m.id]; }
+        tick.addEventListener("click", function () { store.done[m.id] = !store.done[m.id]; save(); paintTick(); renderProgress(); });
+        paintTick();
+        body.appendChild(el("div", { class: "cmd" }, [el("code", { text: cmdText }), copy, tick]));
+        if (m.quiz && m.quiz.length) { body.appendChild(el("h3", { text: "Check yourself" })); body.appendChild(renderQuiz(m)); }
+        d.appendChild(body); box.appendChild(d);
+      });
+      host.appendChild(box);
+    });
+    var first = MODULES.filter(function (m) { return !store.done[m.id]; })[0];
+    if (first) document.getElementById("m-" + first.id).open = true;
+    renderProgress();
+  }
+
+  /* ---------- small numeric and drawing kit ---------- */
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function normal(u) { return function () { var a = u() || 1e-12, b = u(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * b); }; }
+  function Phi(x) { var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2); var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
+  function phi(x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function fmt(x, d) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d === undefined ? 2 : d); }
+  function canvasOf(lab) {
+    var c = lab.querySelector("canvas"), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = Math.max(200, r.width) * dpr; c.height = Math.max(120, r.height) * dpr;
+    var g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+    g.font = "12px 'IBM Plex Sans', sans-serif"; g.lineJoin = "round";
+    return { g: g, w: Math.max(200, r.width), h: Math.max(120, r.height) };
+  }
+  function scale(d0, d1, r0, r1) { return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); }; }
+  function axis(g, x0, x1, y, ticks, sx, label) {
+    g.strokeStyle = css("--rule"); g.fillStyle = css("--muted"); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+    g.textAlign = "center"; g.textBaseline = "top";
+    ticks.forEach(function (t) { g.fillText(String(t), sx(t), y + 4); });
+    if (label) { g.textAlign = "right"; g.fillText(label, x1, y + 20); }
+  }
+  var labs = [];
+  function bind(ids, draw) {
+    ids.forEach(function (id) {
+      var input = document.getElementById(id), out = document.getElementById(id + "-o");
+      var sync = function () { if (out) out.textContent = input.value; };
+      input.addEventListener("input", function () { sync(); draw(); }); sync();
+    });
+    labs.push(draw); draw();
+  }
+  function val(id) { return parseFloat(document.getElementById(id).value); }
+
+  /* ---------- hero ---------- */
+  bind(["h-target"], function () {
+    var gam = val("h-target"), tau = 11.5, beta = 7.7;
+    var gap = tau - beta * 2 * 0.7979 * gam / Math.sqrt(1 + gam * gam);
+    document.getElementById("h-naive").textContent = fmt(gap, 1) + " pts";
+    document.getElementById("e1").setAttribute("stroke-width", String(0.6 + 2.4 * gam));
+    document.getElementById("e1").setAttribute("opacity", gam === 0 ? "0.25" : "1");
+    document.getElementById("h-say").textContent = gam === 0
+      ? "With no targeting, assignment is as good as random and the dashboard is right. That is what an experiment buys you."
+      : (gap < 1 ? "At this level of targeting the dashboard says the program does nothing. A team could cancel a program that works."
+        : "The program goes to accounts that were already more likely to churn, so the raw comparison hides " + (tau - gap).toFixed(1) + " points of its effect.");
+  });
+
+  /* ---------- lab 1: junctions ---------- */
+  (function () {
+    var lab = document.getElementById("lab-junction"), kind = "fork";
+    Array.prototype.forEach.call(lab.querySelectorAll(".seg button"), function (b) {
+      b.addEventListener("click", function () {
+        kind = b.dataset.k;
+        Array.prototype.forEach.call(lab.querySelectorAll(".seg button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        draw();
+      });
+    });
+    function draw() {
+      var s = val("j-s"), b = val("j-b"), z = normal(rng(7)), n = 4000;
+      var sxx = 0, sxy = 0, sxz = 0, szz = 0, szy = 0, mx = 0, my = 0, mz = 0, X = [], Y = [], Z = [], i;
+      for (i = 0; i < n; i++) {
+        var x, y, zz;
+        if (kind === "fork") { zz = z(); x = s * zz + z(); y = b * x + s * zz + z(); }
+        else if (kind === "chain") { x = z(); zz = s * x + z(); y = b * x + s * zz + z(); }
+        else { x = z(); y = b * x + z(); zz = s * x + s * y + z(); }
+        X.push(x); Y.push(y); Z.push(zz); mx += x; my += y; mz += zz;
+      }
+      mx /= n; my /= n; mz /= n;
+      for (i = 0; i < n; i++) { var dx = X[i] - mx, dy = Y[i] - my, dz = Z[i] - mz; sxx += dx * dx; sxy += dx * dy; sxz += dx * dz; szz += dz * dz; szy += dz * dy; }
+      var unadj = sxy / sxx, adj = (sxy * szz - sxz * szy) / (sxx * szz - sxz * sxz);
+      var truth = kind === "chain" ? b + s * s : b;
+      var c = canvasOf(lab), g = c.g, rows = [["True total effect", truth, "--ink"], ["Y ~ X", unadj, "--bias"], ["Y ~ X + Z", adj, "--third"]];
+      var lo = Math.min(-1.2, truth, unadj, adj) - 0.2, hi = Math.max(1.2, truth, unadj, adj) + 0.2;
+      var sx = scale(lo, hi, 130, c.w - 56), rowH = (c.h - 40) / 3;
+      rows.forEach(function (r, k) {
+        var y = 8 + k * rowH;
+        g.fillStyle = css("--ink"); g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(r[0], 0, y + rowH / 2);
+        g.fillStyle = css(r[2]); var x0 = sx(0), x1 = sx(r[1]);
+        g.fillRect(Math.min(x0, x1), y + rowH * 0.22, Math.max(2, Math.abs(x1 - x0)), rowH * 0.56);
+        g.fillStyle = css("--ink"); g.textAlign = r[1] >= 0 ? "left" : "right";
+        g.fillText(fmt(r[1]), x1 + (r[1] >= 0 ? 6 : -6), y + rowH / 2);
+      });
+      g.strokeStyle = css("--ink"); g.setLineDash([3, 3]); g.beginPath(); g.moveTo(sx(truth), 4); g.lineTo(sx(truth), c.h - 30); g.stroke(); g.setLineDash([]);
+      axis(g, 130, c.w - 56, c.h - 26, [0], sx);
+      var which = Math.abs(unadj - truth) < Math.abs(adj - truth) ? "Leave Z out" : "Adjust for Z";
+      var why = { fork: "Z is a common cause. Leaving it out mixes its effect into X's.", chain: "Z is how X works. Adjusting for it removes part of the effect you wanted to measure.", collider: "Z is a common effect. Adjusting for it creates a spurious link between X and Y." }[kind];
+      document.getElementById("j-say").innerHTML = "<b>" + (s === 0 ? "Either works" : which) + ".</b> " + why + " All three shapes produce the same kind of correlated columns, so the data cannot tell you which one you have.";
+    }
+    bind(["j-s", "j-b"], draw);
+  })();
+
+  /* ---------- lab 2: partial pooling ---------- */
+  bind(["p-tau", "p-n"], function () {
+    var lab = document.getElementById("lab-pool"), tau = val("p-tau"), nTyp = val("p-n"), sigma = 1.4, K = 26;
+    var u = rng(21), z = normal(u), rows = [], i;
+    for (i = 0; i < K; i++) {
+      var n = Math.round(nTyp * (0.25 + 1.75 * u())), t = tau * z(), raw = t + sigma / Math.sqrt(n) * z();
+      var w = tau * tau / (tau * tau + sigma * sigma / n);
+      rows.push({ n: n, t: t, raw: raw, pooled: w * raw });
+    }
+    rows.sort(function (a, b) { return a.n - b.n; });
+    var c = canvasOf(lab), g = c.g, m = 0.01;
+    rows.forEach(function (r) { m = Math.max(m, Math.abs(r.raw), Math.abs(r.t)); });
+    var sy = scale(-m * 1.1, m * 1.1, c.h - 30, 8), sx = scale(-0.5, K - 0.5, 34, c.w - 6), e1 = 0, e2 = 0;
+    g.strokeStyle = css("--rule"); g.beginPath(); g.moveTo(34, sy(0)); g.lineTo(c.w - 6, sy(0)); g.stroke();
+    g.fillStyle = css("--muted"); g.textAlign = "left"; g.textBaseline = "middle";
+    g.fillText(fmt(m), 0, sy(m)); g.fillText("0", 0, sy(0)); g.fillText(fmt(-m), 0, sy(-m));
+    g.textAlign = "left"; g.textBaseline = "top"; g.fillText("fewest dropbacks", 34, c.h - 16); g.textAlign = "right"; g.fillText("most dropbacks", c.w - 6, c.h - 16);
+    rows.forEach(function (r, k) {
+      var x = sx(k); e1 += (r.raw - r.t) * (r.raw - r.t); e2 += (r.pooled - r.t) * (r.pooled - r.t);
+      g.strokeStyle = css("--rule"); g.lineWidth = 1; g.beginPath(); g.moveTo(x, sy(r.raw)); g.lineTo(x, sy(r.pooled)); g.stroke();
+      g.fillStyle = css("--ink"); g.fillRect(x - 5, sy(r.t) - 1, 10, 2);
+      g.fillStyle = css("--bias"); g.beginPath(); g.arc(x, sy(r.raw), 3.2, 0, 7); g.fill();
+      g.fillStyle = css("--treat"); g.beginPath(); g.arc(x, sy(r.pooled), 3.2, 0, 7); g.fill();
+    });
+    e1 = Math.sqrt(e1 / K); e2 = Math.sqrt(e2 / K);
+    var nHalf = Math.round(sigma * sigma / (tau * tau));
+    document.getElementById("p-say").innerHTML = "Average miss: raw <b>" + e1.toFixed(3) + "</b>, pooled <b>" + e2.toFixed(3) + "</b> EPA per play. With this spread of skill, a QB needs about <b>" + nHalf + "</b> dropbacks before his own average deserves as much weight as the league's.";
+  });
+
+  /* ---------- lab 3: DiD ---------- */
+  bind(["d-eff", "d-viol"], function () {
+    var lab = document.getElementById("lab-did"), eff = val("d-eff"), viol = val("d-viol"), T = 12, t0 = 6, z = normal(rng(5));
+    var ctrl = [], trt = [], cf = [], t, noiseC = [], noiseT = [];
+    for (t = 0; t < T; t++) { noiseC.push(0.25 * z()); noiseT.push(0.25 * z()); }
+    for (t = 0; t < T; t++) {
+      var c0 = 20 + 0.4 * t + noiseC[t], base = 24 + (0.4 + viol) * t + noiseT[t];
+      ctrl.push(c0); cf.push(base); trt.push(base + (t >= t0 ? eff : 0));
+    }
+    function mean(a, lo, hi) { var s = 0; for (var k = lo; k < hi; k++) s += a[k]; return s / (hi - lo); }
+    var did = (mean(trt, t0, T) - mean(trt, 0, t0)) - (mean(ctrl, t0, T) - mean(ctrl, 0, t0));
+    var shift = mean(trt, 0, t0) - mean(ctrl, 0, t0), assumed = ctrl.map(function (v) { return v + shift; });
+    var c = canvasOf(lab), g = c.g, all = ctrl.concat(trt, cf, assumed), lo = Math.min.apply(null, all) - 1, hi = Math.max.apply(null, all) + 1;
+    var sx = scale(0, T - 1, 30, c.w - 8), sy = scale(lo, hi, c.h - 30, 8);
+    function line(a, col, dash, from) { g.strokeStyle = css(col); g.lineWidth = 2; g.setLineDash(dash || []); g.beginPath(); for (var k = from || 0; k < T; k++) { if (k === (from || 0)) g.moveTo(sx(k), sy(a[k])); else g.lineTo(sx(k), sy(a[k])); } g.stroke(); g.setLineDash([]); }
+    g.fillStyle = css("--treat-soft"); g.fillRect(sx(t0 - 0.5), 8, sx(T - 1) - sx(t0 - 0.5), c.h - 38);
+    line(ctrl, "--muted"); line(cf, "--ink", [2, 3], t0 - 1); line(assumed, "--bias", [6, 4], t0 - 1); line(trt, "--treat");
+    axis(g, 30, c.w - 8, c.h - 26, [0, 3, 6, 9], function (v) { return sx(v); }, "month");
+    g.fillStyle = css("--muted"); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("after the change", sx(t0 - 0.5) + 4, 10);
+    var miss = did - eff;
+    document.getElementById("d-say").innerHTML = "DiD estimate <b>" + fmt(did) + "</b>, truth <b>" + fmt(eff) + "</b>. " + (Math.abs(miss) < 0.4 ? "The two groups were moving together before the change, so the control group is a fair stand-in." : "The treated regions were on a different path already. DiD credits <b>" + fmt(miss) + "</b> points of that drift to the pricing change.");
+  });
+
+  /* ---------- lab 4: weak instruments ---------- */
+  bind(["i-pi", "i-n"], function () {
+    var lab = document.getElementById("lab-iv"), pi = val("i-pi"), n = val("i-n"), reps = 400, truth = 1, z = normal(rng(13)), u01 = rng(99);
+    var est = [], ols = 0, fsum = 0, r, i;
+    for (r = 0; r < reps; r++) {
+      var sz = 0, szd = 0, szy = 0, sd = 0, sy = 0, sdd = 0, sdy = 0, nz = 0;
+      for (i = 0; i < n; i++) {
+        var Z = u01() < 0.5 ? 1 : 0, U = z(), D = pi * Z + 0.8 * U + 0.6 * z(), Y = truth * D + 1.0 * U + z();
+        nz += Z; szd += Z * D; szy += Z * Y; sd += D; sy += Y; sdd += D * D; sdy += D * Y;
+      }
+      var covZD = szd / n - (nz / n) * (sd / n), covZY = szy / n - (nz / n) * (sy / n), varZ = (nz / n) * (1 - nz / n);
+      var varD = sdd / n - (sd / n) * (sd / n);
+      est.push(covZY / covZD); ols += (sdy / n - (sd / n) * (sy / n)) / varD;
+      var fs = covZD / varZ; fsum += fs * fs * varZ * n / (varD - fs * fs * varZ);
+    }
+    ols /= reps; var F = fsum / reps;
+    est.sort(function (a, b) { return a - b; });
+    var med = est[reps / 2], q1 = est[reps / 4], q3 = est[3 * reps / 4], lo = -2, hi = 4, B = 36, bins = [], k;
+    for (k = 0; k < B; k++) bins.push(0);
+    var outside = 0; est.forEach(function (e) { if (e < lo || e >= hi) outside++; else bins[Math.floor((e - lo) / (hi - lo) * B)]++; });
+    var c = canvasOf(lab), g = c.g, sx = scale(lo, hi, 8, c.w - 8), top = Math.max.apply(null, bins), syv = scale(0, top, c.h - 30, 10);
+    g.fillStyle = css("--treat"); bins.forEach(function (b, j) { var x0 = sx(lo + j * (hi - lo) / B), x1 = sx(lo + (j + 1) * (hi - lo) / B); g.fillRect(x0 + 0.5, syv(b), x1 - x0 - 1, c.h - 30 - syv(b)); });
+    function vline(v, col, label) { g.strokeStyle = css(col); g.lineWidth = 2; g.beginPath(); g.moveTo(sx(v), 6); g.lineTo(sx(v), c.h - 30); g.stroke(); }
+    vline(truth, "--ink"); vline(ols, "--bias");
+    axis(g, 8, c.w - 8, c.h - 26, [-2, -1, 0, 1, 2, 3, 4], sx, "");
+    document.getElementById("i-say").innerHTML = "First-stage F is about <b>" + F.toFixed(0) + "</b>. Median IV estimate <b>" + med.toFixed(2) + "</b> (middle half " + q1.toFixed(2) + " to " + q3.toFixed(2) + "), truth <b>1.00</b>, plain regression <b>" + ols.toFixed(2) + "</b>. " + (F < 10 ? "<b>" + Math.round(100 * outside / reps) + "%</b> of samples land off this chart, and the centre drifts toward the confounded answer. More draws from the same design would not fix it." : "The instrument is strong enough that IV centres on the truth while the regression stays biased.");
+  });
+
+  /* ---------- lab 5: adstock and saturation ---------- */
+  bind(["m-a", "m-k", "m-x"], function () {
+    var lab = document.getElementById("lab-mmm"), a = val("m-a"), kap = val("m-k"), x = val("m-x");
+    var spend = [0, 0, 80, 80, 0, 0, 0, 0, 40, 40, 40, 40, 0, 0, 0, 0, 120, 0, 0, 0, 0, 0, 0, 0], ad = [], carry = 0;
+    spend.forEach(function (s) { carry = s + a * carry; ad.push(carry * (1 - a)); });
+    var c = canvasOf(lab), g = c.g, split = Math.round(c.w * 0.56), W = spend.length;
+    var sx = scale(0, W, 6, split - 14), sy = scale(0, 125, c.h - 30, 8), bw = (split - 20) / W;
+    g.fillStyle = css("--rule"); spend.forEach(function (s, i) { g.fillRect(sx(i) + 1, sy(s), bw - 2, c.h - 30 - sy(s)); });
+    g.strokeStyle = css("--treat"); g.lineWidth = 2; g.beginPath(); ad.forEach(function (v, i) { var px = sx(i + 0.5); if (i) g.lineTo(px, sy(v)); else g.moveTo(px, sy(v)); }); g.stroke();
+    axis(g, 6, split - 14, c.h - 26, [0, 8, 16], function (v) { return sx(v); }, "week");
+    var rx = scale(0, 200, split + 14, c.w - 6), ry = scale(0, 1, c.h - 30, 8), f = function (v) { return v / (v + kap); };
+    g.strokeStyle = css("--third"); g.lineWidth = 2; g.beginPath(); for (var v = 0; v <= 200; v += 4) { if (v) g.lineTo(rx(v), ry(f(v))); else g.moveTo(rx(v), ry(f(v))); } g.stroke();
+    g.fillStyle = css("--ink"); g.beginPath(); g.arc(rx(x), ry(f(x)), 4.5, 0, 7); g.fill();
+    g.strokeStyle = css("--ink"); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); g.moveTo(rx(x), ry(f(x))); g.lineTo(rx(x), c.h - 30); g.stroke(); g.setLineDash([]);
+    axis(g, split + 14, c.w - 6, c.h - 26, [0, 100, 200], rx, "spend, $k");
+    var avg = f(x) / x, marg = kap / ((x + kap) * (x + kap)), ratio = marg / avg;
+    document.getElementById("m-say").innerHTML = "At $" + x + "k a week this channel is at <b>" + Math.round(100 * f(x)) + "%</b> of its ceiling. The next dollar returns <b>" + Math.round(100 * ratio) + "%</b> of what the average dollar did. Budget decisions need the marginal number; attribution reports show the average. With carry-over of " + a.toFixed(2) + ", <b>" + Math.round(100 * (1 - (1 - a))) + "%</b> of each week's effect lands in later weeks.";
+  });
+
+  /* ---------- lab 6: decisions ---------- */
+  bind(["x-m", "x-s", "x-c"], function () {
+    var lab = document.getElementById("lab-dec"), m = val("x-m"), s = val("x-s"), be = val("x-c");
+    var c = canvasOf(lab), g = c.g, lo = -14, hi = 26, sx = scale(lo, hi, 8, c.w - 8), top = phi(0) / s, sy = scale(0, top * 1.08, c.h - 30, 8);
+    function area(from, to, col) { g.fillStyle = css(col); g.beginPath(); g.moveTo(sx(from), sy(0)); for (var v = from; v <= to + 1e-9; v += 0.2) g.lineTo(sx(v), sy(phi((v - m) / s) / s)); g.lineTo(sx(to), sy(0)); g.closePath(); g.fill(); }
+    area(lo, Math.max(lo, Math.min(hi, be)), "--bias"); area(Math.max(lo, Math.min(hi, be)), hi, "--treat");
+    g.strokeStyle = css("--ink"); g.lineWidth = 2; g.beginPath(); g.moveTo(sx(be), 6); g.lineTo(sx(be), c.h - 30); g.stroke();
+    g.fillStyle = css("--ink"); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("break-even", sx(be) + 5, 6);
+    axis(g, 8, c.w - 8, c.h - 26, [-10, 0, 10, 20], sx, "effect, pts");
+    var d = (m - be) / s, pWin = Phi(d), eNet = m - be, ePos = (m - be) * Phi(d) + s * phi(d), evpi = ePos - Math.max(eNet, 0);
+    var z0 = m / s, sig = Math.abs(z0) > 1.96;
+    document.getElementById("x-say").innerHTML = "Probability the program pays off: <b>" + Math.round(100 * pWin) + "%</b>. Expected gain from funding it: <b>" + fmt(eNet, 1) + "</b> points over break-even, so the better bet is to <b>" + (eNet > 0 ? "fund it" : "hold off") + "</b>" + (sig === (eNet > 0) ? "." : (sig ? ", even though the effect is “significant”." : ", even though the effect is not “significant”.")) + " Knowing the true effect before deciding would be worth <b>" + evpi.toFixed(1) + "</b> points, which caps what a pilot is worth.";
+  });
+
+  renderSyllabus();
+  var redraw = function () { labs.forEach(function (d) { d(); }); };
+  window.addEventListener("resize", redraw);
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw); } catch (e) {}
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+})();
+</script>
+</body>
+</html>
