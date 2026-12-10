@@ -34,3 +34,11 @@ Causal_AI.pdf
 .env
 .env.*
 .claude/
+
+# Demo videos: model files, working copies and rendered output
+video/.models/
+video/.work/
+video/out/
+
+# Companion page copies of the demo videos (rebuilt from video/out)
+site/video/

@@ -23,7 +23,7 @@ def _():
     return BLUE, CausalModel, GREY, INK, ORANGE, az, ck, m08_quasi, mo, np, pd, plt, pm, sm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 8 · Quasi-experiments II: instruments, discontinuities and the front door
@@ -50,7 +50,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m08")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Three ways around a confounder you cannot measure
@@ -101,7 +107,7 @@ def _(FD_PATH, IV_PATH, RD_PATH, m08_quasi):
     return fd_accounts, fd_truth, iv_leads, iv_truth, known, rd_leads, rd_truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Instrumental variables: the workshop nudge
@@ -141,7 +147,7 @@ def _(ck, m08_quasi):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 2.1 Model and identify: four assumptions, three of them on the DAG
@@ -207,7 +213,7 @@ def _(iv_leads, iv_truth, known, mo, pd, smf):
     return iv_wald, wald_estimate
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 2.2 Who are the compliers?
@@ -265,7 +271,7 @@ def _(iv_shares, iv_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 2.3 Estimate: a Bayesian IV model
@@ -421,7 +427,7 @@ def _(BLUE, GREY, INK, ORANGE, az, iv_idata, iv_leads, iv_naive, iv_truth, mo, n
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 2.4 Refute: weak instruments and broken exclusion
@@ -493,7 +499,7 @@ def _(BLUE, INK, ORANGE, m08_quasi, mo, np, plt, weak_seed, weak_strength, weak_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try. Set strength to 0.1 and step through seeds: the point estimate swings
@@ -555,7 +561,7 @@ def _(BLUE, INK, ORANGE, ck, iv_idata, iv_truth, mo, np, plt, weak_idata, weak_t
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Regression discontinuity: the lead-score threshold
@@ -590,7 +596,7 @@ def _(RD_CUTOFF, ck, known, m08_quasi, mo, rd_leads, rd_truth, smf):
     return (rd_naive,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 3.1 Identify: a local experiment at the cutoff
@@ -687,7 +693,7 @@ def _(BLUE, GREY, INK, ORANGE, m08_quasi, mo, np, plt, rd_bandwidth, rd_density_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With no manipulation the estimate sits near the truth for moderate bandwidths, gets noisy
@@ -814,7 +820,7 @@ def _(RD_CUTOFF, known, mo, np, rd_idata, rd_leads, rd_naive, rd_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 3.3 Refute: bandwidth, balance and density
@@ -906,7 +912,7 @@ def _(BLUE, INK, ORANGE, RD_CUTOFF, mo, np, plt, rd_density_jump, rd_leads, rd_p
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. The front door: a webinar that works through one feature
@@ -943,7 +949,7 @@ def _(ck, fd_accounts, fd_truth, known, m08_quasi, mo, smf):
     return (fd_naive,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4.1 Identify: the front-door formula, step by step
@@ -1006,7 +1012,7 @@ def _(fd_accounts, fd_naive, fd_truth, mo, pd):
     return (frontdoor_plugin,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4.3 Estimate, second way: a PyMC model and `pm.do`
@@ -1132,7 +1138,7 @@ def _(BLUE, INK, ORANGE, fd_accounts, fd_idata, fd_model, fd_naive, fd_truth, mo
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4.4 Refute: break the two assumptions
@@ -1178,7 +1184,7 @@ def _(BLUE, INK, ORANGE, fd_champion_m, fd_leak, frontdoor_plugin, m08_quasi, mo
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **How often does this design hold?** Rarely, and you should say so when you use it. The
@@ -1224,7 +1230,7 @@ def _(CausalModel, ck, fd_accounts, iv_leads, m08_quasi, mo, pd):
     return (dowhy_estimands,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the table against what you derived:
@@ -1390,7 +1396,7 @@ def _(BLUE, INK, ORANGE, mo, np, pd, plt, wave_idata, wave_raw, wave_truth):
     return (wave_estimate,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 6.1 From natural experiment to instrument: where it works and where it breaks
@@ -1505,7 +1511,7 @@ def _(mo, pga_events, pga_momentum):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. Exercises
@@ -1535,7 +1541,7 @@ def _():
     return (ex1_wald,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_wald, ex_campaign_truth, mo):
     mo.vstack([
         ck.check.number(ex1_wald, ex_campaign_truth["late"], tol=0.04, label="Exercise 1:"),
@@ -1555,7 +1561,7 @@ def _(ck, ex1_wald, ex_campaign_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Which estimand does the decision need?
@@ -1573,7 +1579,7 @@ def _():
     return (ex2_estimand,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_estimand, iv_truth, mo):
     mo.vstack([
         ck.check.choice(ex2_estimand, "ATE", label="Exercise 2:",
@@ -1593,7 +1599,7 @@ def _(ck, ex2_estimand, iv_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Your own discontinuity estimate
@@ -1611,7 +1617,7 @@ def _():
     return (ex3_rd_jump,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_rd_jump, mo, rd_truth):
     mo.vstack([
         ck.check.number(ex3_rd_jump, None if rd_truth is None else rd_truth["effect_at_cutoff"], tol=0.04, label="Exercise 3:"),
@@ -1627,7 +1633,7 @@ def _(ck, ex3_rd_jump, mo, rd_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Catch the manipulation
@@ -1652,7 +1658,7 @@ def _():
     return (ex4_density_ratio,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_density_ratio, ex_gamed, ex_gamed_truth, mo, rd_local_linear):
     def gamed_reveal():
         if ex4_density_ratio is None:
@@ -1681,7 +1687,7 @@ def _(ck, ex4_density_ratio, ex_gamed, ex_gamed_truth, mo, rd_local_linear):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Front door by hand
@@ -1705,7 +1711,7 @@ def _():
     return (ex5_frontdoor,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_frontdoor, ex_webinar_truth, mo):
     mo.vstack([
         ck.check.number(ex5_frontdoor, ex_webinar_truth["ate"], tol=0.5, label="Exercise 5:", fmt=".2f"),
@@ -1724,7 +1730,7 @@ def _(ck, ex5_frontdoor, ex_webinar_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 6 · Price the draw
@@ -1743,7 +1749,7 @@ def _():
     return (ex6_cut_gap,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex6_cut_gap, mo, pga_events):
     def ex6_reference():
         lopsided = pga_events[pga_events.draw_gap.abs() > 0.5]
@@ -1764,7 +1770,7 @@ def _(ck, ex6_cut_gap, mo, pga_events):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CRO wants to drop the lead-score threshold to 40", """
@@ -1808,7 +1814,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

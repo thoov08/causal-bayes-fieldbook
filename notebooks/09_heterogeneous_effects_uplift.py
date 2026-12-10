@@ -51,7 +51,7 @@ def _():
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 9 · Heterogeneous effects and uplift: who should get the treatment?
@@ -82,7 +82,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m09")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The estimand: a CATE is an ATE with a condition attached
@@ -190,7 +196,7 @@ def _(has_truth, mo, np, opps, plays, plt, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Model and identify: the same DAG, asked once per stratum
@@ -237,7 +243,7 @@ def _(CausalModel, ck, mo, opps, plays):
     return dowhy_estimand, dowhy_model
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Identify.** The set that closes every backdoor path for the ATE closes it for every CATE whose
@@ -312,7 +318,7 @@ def _(mo, np, opps, plt, propensity_hat, stratum_competitor, stratum_engagement,
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Why ranking by propensity to win is the wrong ranking
@@ -432,7 +438,7 @@ def _(budget_share, hand_uplift_holdout, has_holdout_truth, holdout, holdout_tau
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Move the slider to 25%. Ranking by win probability does **worse than picking deals at random**, and
@@ -497,7 +503,7 @@ def _(mo, np, plt, prior_sd_slider):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     A sales play that moves a typical deal by 25 points would be the best play ever run. A prior sd
@@ -690,7 +696,7 @@ def _(az, cate_draws, design_holdout, design_obs, has_truth, interaction_idata, 
     return cate_table, interaction_tau_holdout, interaction_tau_obs
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Each row is computed the same way: for every posterior draw, predict each deal's win probability
@@ -759,7 +765,7 @@ def _(az, cate_draws, cate_table, design_holdout, design_obs, hier_idata, mo, np
     return hier_tau_holdout, hier_tau_obs
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4c. BART as the outcome model (optional, off by default)
@@ -831,7 +837,7 @@ def _(RUN_BART, az, has_truth, mo, np, opps, pd, plays, pm, truth, X_obs):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Meta-learners and double ML with EconML
@@ -907,7 +913,7 @@ def _(econml_cate_holdout, econml_cate_obs, has_truth, hier_tau_holdout, hier_ta
     return cate_holdout, cate_obs, cate_scoreboard
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the table for three things.
@@ -983,7 +989,7 @@ def _(BootstrapInference, HistGradientBoostingRegressor, TLearner, X_obs, dowhy_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The rules in this environment (EconML 0.17, DoWhy 0.14):
@@ -1079,7 +1085,7 @@ def _(cate_holdout, eval_bins, eval_model, has_holdout_truth, holdout, holdout_t
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try:
@@ -1102,7 +1108,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. Against the simulator's truth
@@ -1140,7 +1146,7 @@ def _(cate_obs, eval_model, has_truth, mo, np, opps, plt, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 8. From a CATE posterior to a policy
@@ -1226,7 +1232,7 @@ def _(has_holdout_truth, hier_tau_holdout, holdout, holdout_tau_true, mo, np, pd
     return (policy_value,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     What to notice as you move the sliders:
@@ -1303,7 +1309,7 @@ def _(mo, np, plt, trap_k, trap_n, trap_sd, trap_seed):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With the true sd at zero, every subgroup has the same effect, and the separate estimates still
@@ -1362,7 +1368,7 @@ def _(has_truth, hier_tau_obs, mo, np, opps, pd, plt, smf, truth):
     return (rep_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Exercises
@@ -1384,7 +1390,7 @@ def _(ck):
     return ex1_cate_smb, saas_accounts, saas_truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_cate_smb, mo, saas_truth):
     mo.vstack([
         ck.check.number(ex1_cate_smb, saas_truth["cate_renewed"]["SMB"], tol=0.03, label="Exercise 1:"),
@@ -1402,7 +1408,7 @@ def _(ck, ex1_cate_smb, mo, saas_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Which subgroup definition is not allowed?
@@ -1420,7 +1426,7 @@ def _():
     return (ex2_bad_subgroup,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_bad_subgroup, mo):
     mo.vstack([
         ck.check.choice(ex2_bad_subgroup, "booked_acv", label="Exercise 2:",
@@ -1437,7 +1443,7 @@ def _(ck, ex2_bad_subgroup, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Write the uplift estimator yourself
@@ -1456,7 +1462,7 @@ def _():
     return (ex3_incremental_wins,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(cate_holdout, ck, ex3_incremental_wins, has_holdout_truth, holdout_tau_true, incremental_wins, mo):
     def ex3_check():
         reference = incremental_wins(cate_holdout["X-learner"], 0.25)
@@ -1483,7 +1489,7 @@ def _(cate_holdout, ck, ex3_incremental_wins, has_holdout_truth, holdout_tau_tru
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · A posterior statement about the sleeping dogs
@@ -1503,7 +1509,7 @@ def _():
     return ex4_lower, ex4_prob_negative, ex4_upper
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_lower, ex4_prob_negative, ex4_upper, has_truth, mo, truth):
     mo.vstack([
         ck.check.interval(ex4_lower, ex4_upper, truth["cate_sleeping_dogs"] if has_truth else None, label="Exercise 4a:", max_width=0.15),
@@ -1523,7 +1529,7 @@ def _(ck, ex4_lower, ex4_prob_negative, ex4_upper, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Reprice the play
@@ -1541,7 +1547,7 @@ def _():
     return (ex5_deals_treated,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_deals_treated, hier_tau_holdout, holdout, mo):
     def ex5_check():
         net = hier_tau_holdout * holdout.deal_size.to_numpy(float) - 6000
@@ -1564,7 +1570,7 @@ def _(ck, ex5_deals_treated, hier_tau_holdout, holdout, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CRO wants to use the win score", """
@@ -1612,7 +1618,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

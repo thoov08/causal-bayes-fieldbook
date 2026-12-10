@@ -22,7 +22,7 @@ def _():
     return az, ck, mo, np, pd, plt, pm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Capstone B · A causal question in sports
@@ -44,6 +44,12 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("capstone_sports")
+    return
+
+
 @app.cell
 def _(mo):
     P_PASS = "1 · NFL: does passing on early downs cause more EPA?"
@@ -54,7 +60,7 @@ def _(mo):
     return P_COACH, P_PASS, P_WAVE, project
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     | Project | Rung | Design | Data | Where the difficulty is |
@@ -287,7 +293,7 @@ def _():
     return p1_improved, p1_improved_hi, p1_improved_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(P_PASS, ck, mo, p1_improved, p1_improved_hi, p1_improved_lo, p1_premium, project):
     mo.stop(project.value != P_PASS)
     mo.vstack([
@@ -513,7 +519,7 @@ def _():
     return p2_improved, p2_improved_hi, p2_improved_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(P_COACH, ck, mo, np, p2_effect, p2_improved, p2_improved_hi, p2_improved_lo, project):
     mo.stop(project.value != P_COACH)
     baseline_width = float(np.percentile(p2_effect, 95) - np.percentile(p2_effect, 5))
@@ -732,7 +738,7 @@ def _():
     return (p3_improved_sd,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(P_WAVE, ck, mo, p3_improved_sd, p3_truth, project):
     mo.stop(project.value != P_WAVE)
     mo.vstack([
@@ -791,7 +797,7 @@ def _(RUBRIC, mo, rubric_scores):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Where this leaves you

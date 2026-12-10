@@ -23,7 +23,7 @@ def _():
     return az, ck, mo, np, nx, pd, plt, pm, sm
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Capstone A · A causal question from your own work
@@ -49,7 +49,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("capstone_work")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Triage: what kind of question do you have?
@@ -107,7 +113,7 @@ def _(mo, q_design, q_rung):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Step 0 · Data hook
@@ -170,7 +176,7 @@ def _(COLUMNS, DATA_PATH, ck, mo, pd):
     return OUTCOME, TREATMENT, raw, stand_in_truth, using_stand_in
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Step 1 · Query
@@ -202,7 +208,7 @@ def _(mo):
     return s1_checks, s1_estimand, s1_smallest
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Step 2 · Model: the DAG interview
@@ -227,7 +233,7 @@ def _(mo):
     return (s2_unseen,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Now encode it. Replace the stand-in edges with yours. Use the column names from your
@@ -257,7 +263,7 @@ def _(COLUMNS, OUTCOME, TREATMENT, ck):
     return ADJUSTMENT_SET, MY_DAG, MY_LATENT
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Step 3 · Identify
@@ -328,7 +334,7 @@ def _(mo):
     return s3_checks, s3_weakest
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Step 3b · Simulate first
@@ -467,7 +473,7 @@ def _(ADJUSTMENT_SET, MY_DAG, OUTCOME, TREATMENT, ck, fit_backdoor_model, mo, np
     return (sim_recovers,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try before moving on:
@@ -577,7 +583,7 @@ def _(OUTCOME, TREATMENT, mo, raw, real_fit, stand_in_truth, summarise_ate, usin
     return ate_hi, ate_lo, ate_mean
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The skeleton model is additive: one effect for everyone. Improve it before you report:
@@ -668,7 +674,7 @@ def _(mo):
     return s5_checks, s5_direction
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Decision memo

@@ -20,7 +20,7 @@ def _():
     return HistGradientBoostingClassifier, ck, cross_val_predict, m05, mo, np, pd, plt, pm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 5 · Fourth down: a causal question on real data
@@ -49,7 +49,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m05")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Query: what exactly is being compared?
@@ -114,7 +120,7 @@ def _(fourth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Model: the DAG, with what the coach saw
@@ -168,7 +174,7 @@ def _(ck, m05, mo, pd):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The honest reading: **with the columns available, the effect is not identified.** Two or
@@ -190,7 +196,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Overlap: where does a comparison exist at all?
@@ -245,7 +251,7 @@ def _(fourth, mo, np, overlap_distance, overlap_field, pd, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Distance and field position are two of several inputs. Late and trailing by two scores,
@@ -347,7 +353,7 @@ def _(mo, pd, pool):
     return TRIM, support
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Estimate: Bayesian g-computation
@@ -513,7 +519,7 @@ def _(np, pd, pm, smf):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Before the real outcome: does the estimator work here?
@@ -671,7 +677,7 @@ def _(gcomp_ols, m05, mo, np, plt, support):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. The real outcome
@@ -782,7 +788,7 @@ def _(SEASONS, mo, np, plt, real_fit, summarize_effects, support):
     return (real_effects,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. ATT, ATU, and what "too conservative" needs
@@ -805,7 +811,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Heterogeneity: which situations, which coaches
@@ -913,7 +919,7 @@ def _(DIST_LABELS, ZONE_LABELS, mo, np, plt, real_fit, support, support_design):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 8. Refute: three attempts to break the result
@@ -975,7 +981,7 @@ def _(OLS_CONTROLS, add_bins, gcomp_ols, mo, smf, support):
     return (nc,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 8b. A model-free outcome
@@ -1038,7 +1044,7 @@ def _(OLS_CONTROLS, add_bins, mo, np, plt, real_effects, smf, support):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Sensitivity: how much would the coach need to know?
@@ -1111,7 +1117,7 @@ def _(edge, mo, np, plt, real_effects, support):
     return swing, tipping_edge
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Exercises
@@ -1135,7 +1141,7 @@ def _():
     return (ex1_attempts,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_attempts, fourth, mo):
     ex1_window = fourth[(fourth.ydstogo >= 8) & (fourth.yardline_100 >= 70) & fourth.wp.between(0.2, 0.8)]
     mo.vstack([
@@ -1154,7 +1160,7 @@ def _(ck, ex1_attempts, fourth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Validate on a different planted effect
@@ -1173,7 +1179,7 @@ def _(m05, support):
     return ex2_att, ex2_data, ex2_truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_att, ex2_truth, mo):
     mo.vstack([
         ck.check.number(ex2_att, ex2_truth["att"], tol=0.004, label="Exercise 2:", fmt=".4f"),
@@ -1189,7 +1195,7 @@ def _(ck, ex2_att, ex2_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Plant a hidden confounder
@@ -1213,7 +1219,7 @@ def _(m05, support):
     return ex3_bias, ex3_data, ex3_truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_bias, ex3_truth, mo):
     mo.vstack([
         ck.check.number(ex3_bias, ex3_truth["hidden_gamma"] * ex3_truth["hidden_gap"], tol=0.004,
@@ -1232,7 +1238,7 @@ def _(ck, ex3_bias, ex3_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Do coaches pick their spots?
@@ -1250,7 +1256,7 @@ def _():
     return (ex4_prob_att_above_atu,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_prob_att_above_atu, mo, real_effects):
     ex4_reference = float((real_effects["ATT"] > real_effects["ATU"]).mean())
     ex4_gap = real_effects["ATT"] - real_effects["ATU"]
@@ -1269,7 +1275,7 @@ def _(ck, ex4_prob_att_above_atu, mo, real_effects):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Placebo treatment
@@ -1288,7 +1294,7 @@ def _():
     return (ex5_placebo_att,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_placebo_att, mo):
     mo.vstack([
         ck.check.passed(None if ex5_placebo_att is None else abs(ex5_placebo_att) < 0.008, label="Exercise 5:",
@@ -1311,7 +1317,7 @@ def _(ck, ex5_placebo_att, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo, nc, np, real_effects, tipping_edge):
     mo.vstack([
         ck.check.brief("The head coach has read the analytics column", """
@@ -1367,7 +1373,7 @@ def _(ck, mo, nc, np, real_effects, tipping_edge):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

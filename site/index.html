@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Causal Bayes Fieldbook</title>
-<meta name="claude:search" content="Companion page for a twelve-module hands-on course in causal inference and Bayesian modeling. It lists each module with its notebook launch command, objectives, a short quiz and a progress checkbox, and has six interactive labs with sliders: confounding and colliders, partial pooling, difference-in-differences, weak instruments, adstock and saturation, and decisions under uncertainty. A study guide and syllabus with simulations, set on a pale green page with dark ink.">
+<meta name="claude:search" content="Companion page for a twelve-module hands-on course in causal inference and Bayesian modeling. It lists each module with a narrated video walkthrough, its notebook launch command, objectives, a short quiz and a progress checkbox, and has six interactive labs with sliders: confounding and colliders, partial pooling, difference-in-differences, weak instruments, adstock and saturation, and decisions under uncertainty. A study guide and syllabus with simulations, set on a pale green page with dark ink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +113,8 @@ details.mod summary::-webkit-details-marker { display: none; }
 .mod .body { padding: 4px 16px 18px 72px; display: flex; flex-direction: column; gap: 16px; }
 .mod .body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 65ch; }
 .key { border-left: 3px solid var(--treat); padding-left: 12px; }
+video.demo { display: block; width: 100%; max-width: 760px; aspect-ratio: 16 / 9; background: #101828; border-radius: 8px; margin: 6px 0 16px; }
+.demo-label { font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.7; margin: 14px 0 0; }
 .cmd { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
 .cmd code { flex: 1 1 260px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
 button.act { font: 500 0.85rem var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
@@ -197,7 +199,7 @@ th { color: var(--muted); font-weight: 500; }
 
     <section id="syllabus">
       <h2>Syllabus</h2>
-      <p>Each module is a marimo notebook that runs on your machine: concepts with live controls, a worked case, scaffolded exercises with an answer checker, and one open brief from a stakeholder. Plan on two hours each. Tick a module when you finish it; the quiz is here for the day after.</p>
+      <p>Each module is a marimo notebook that runs on your machine: a short narrated walkthrough, concepts with live controls, a worked case, scaffolded exercises with an answer checker, and one open brief from a stakeholder. Plan on two hours each. Tick a module when you finish it; the quiz is here for the day after.</p>
       <div id="parts" style="display:flex;flex-direction:column;gap:26px"></div>
     </section>
 
@@ -362,6 +364,15 @@ th { color: var(--muted); font-weight: 500; }
           el("span", { class: "t" }, [el("b", { text: m.title }), el("span", { text: m.case })]), chips]));
         var body = el("div", { class: "body" });
         if (m.key_idea) body.appendChild(el("p", { class: "key", text: m.key_idea }));
+        var vkey = /^\d/.test(m.file) ? "m" + m.file.slice(0, 2) : m.file.replace(/\.py$/, "");
+        var vid = document.createElement("video");
+        vid.className = "demo"; vid.controls = true; vid.preload = "none"; vid.playsInline = true;
+        vid.poster = "video/" + vkey + ".jpg"; vid.src = "video/" + vkey + ".mp4";
+        vid.setAttribute("aria-label", "Narrated walkthrough of " + m.title);
+        var trk = document.createElement("track"); trk.kind = "captions"; trk.srclang = "en"; trk.label = "English"; trk.src = "video/" + vkey + ".vtt";
+        vid.appendChild(trk);
+        body.appendChild(el("p", { class: "demo-label", text: "Watch the walkthrough before you open the notebook" }));
+        body.appendChild(vid);
         if (m.objectives && m.objectives.length) {
           var ul = el("ul"); m.objectives.forEach(function (o) { ul.appendChild(el("li", { text: o })); }); body.appendChild(ul);
         }

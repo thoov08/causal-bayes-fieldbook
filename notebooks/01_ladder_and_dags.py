@@ -16,7 +16,7 @@ def _():
     return ck, mo, np, pd, plt, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 1 · The ladder and the DAG
@@ -37,7 +37,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m01")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Three rungs, one program
@@ -83,7 +89,7 @@ def _(accounts, has_truth, mo, truth):
     return (naive_gap,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The dashboard number is a quarter of the true effect. Nothing is wrong with the arithmetic.
@@ -109,7 +115,7 @@ def _(ck):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Three junctions explain almost everything
@@ -165,7 +171,7 @@ def _(direct_effect, junction, mo, np, plt, z_strength):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     "Control for everything we have" is therefore bad advice. The fork says adjust. The chain
@@ -207,7 +213,7 @@ def _(accounts, has_truth, mo, pd, smf, truth):
     return (spec_fits,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the table against the DAG:
@@ -241,7 +247,7 @@ def _():
     return (ex1_adjustment_set,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_adjustment_set, mo):
     mo.vstack([
         ck.check.choice(ex1_adjustment_set, ["segment", "usage_pre"], label="Exercise 1:",
@@ -258,7 +264,7 @@ def _(ck, ex1_adjustment_set, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Predict a dependence before you test it
@@ -276,7 +282,7 @@ def _():
     return (ex2_independent_given_tickets,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(accounts, ck, ex2_independent_given_tickets, mo, truth):
     def pain_correlation():
         if truth is None:
@@ -300,7 +306,7 @@ def _(accounts, ck, ex2_independent_given_tickets, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Estimate the effect on renewal
@@ -317,7 +323,7 @@ def _():
     return (ex3_effect,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_effect, has_truth, mo, truth):
     mo.vstack([
         ck.check.number(ex3_effect, truth["ate_renewed"] if has_truth else None, tol=0.025, label="Exercise 3:"),
@@ -331,7 +337,7 @@ def _(ck, ex3_effect, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Break it on purpose
@@ -350,7 +356,7 @@ def _():
     return (ex4_effect_with_tickets,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_effect_with_tickets, has_truth, mo, truth):
     mo.vstack([
         ck.check.passed(None if ex4_effect_with_tickets is None else (ex4_effect_with_tickets > truth["ate_nrr"] + 1.0 if has_truth else True),
@@ -367,7 +373,7 @@ def _(ck, ex4_effect_with_tickets, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The VP of Customer Success has a chart", """
@@ -406,7 +412,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

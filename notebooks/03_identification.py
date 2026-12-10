@@ -24,7 +24,7 @@ def _():
     return ck, combinations, mo, np, nx, pd, plt, poc, sm, stats
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 3 · Identification: can this question be answered at all?
@@ -49,7 +49,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m03")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Five steps, and the one people skip
@@ -98,7 +104,7 @@ def _(ACCOUNTS_PATH, DATA_PATH, ck, poc):
     return accounts, has_truth, has_urgency, opps, opps_logged, poc_truth, true_ate
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. The case: query and model
@@ -264,7 +270,7 @@ def _(adjusted_effect, has_truth, mo, opps, true_ate):
     return naive_gap, warehouse_est, warehouse_se
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The dashboard overstates the effect, and adjusting for the two obvious columns does not fix
@@ -370,7 +376,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try, in order:
@@ -425,7 +431,7 @@ def _(ck, combinations, mo, pd, poc):
     return valid_sets_logged, valid_sets_warehouse
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With the warehouse columns, **no** adjustment set works. With `urgency` logged, eight do. All
@@ -464,7 +470,7 @@ def _(accounts, ck, mo, opps, opps_logged, poc):
     return (poc_estimand_logged,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     How to read the printout:
@@ -545,7 +551,7 @@ def _(adjusted_effect, confounding_slider, mo, plt, poc):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Bad controls: a catalogue
@@ -626,7 +632,7 @@ def _(catalogue_choice, catalogue_strength, ck, mo, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     | Control | Before treatment? | What adjusting does | Rule |
@@ -680,7 +686,7 @@ def _(adjusted_effect, has_truth, mo, opps, pd, true_ate):
     return (tempting,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the table against the DAG.
@@ -735,7 +741,7 @@ def _(adjusted_effect, has_truth, has_urgency, mo, opps_logged, true_ate, wareho
     return (logged_est,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     One extra field on the discovery form turns an unanswerable question into a routine one.
@@ -782,7 +788,7 @@ def _(adjusted_effect, mo, plt, poc, proxy_slider):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     At zero noise the proxy **is** the confounder and the bias is gone. At realistic noise it
@@ -817,7 +823,7 @@ def _(has_truth, mo, np, opps, true_ate):
     return iv_est, iv_interval
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The instrument recovers the effect without the missing column. The price is visible in the
@@ -873,7 +879,7 @@ def _(has_truth, mo, naive_gap, opps, plt, true_ate):
     return bounds_assumed, bounds_none, manski_bounds
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The second range is not a point estimate, and it is still useful. If a POC costs an SE two
@@ -905,7 +911,7 @@ def _(ck, has_truth, mo, poc, true_ate, warehouse_est, warehouse_se):
     return (DAG_AS_GOOD_AS_RANDOM,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The edit is tempting because every tool downstream goes quiet: DoWhy prints an estimand, the
@@ -978,7 +984,7 @@ def _(efficiency_set, mo, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     `Z2 + P` needs the fewest rows. `Z1 + I` is valid and wasteful. Minimal sets are popular
@@ -1019,7 +1025,7 @@ def _(adjusted_effect, has_truth, has_urgency, mo, opps_logged, pd, true_ate):
     return (valid_sets_comparison,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     All the estimates agree, as they should. The direction of the precision differences matches
@@ -1054,7 +1060,7 @@ def _(accounts, ck, mo, numeric_frame, test_dag):
     return (account_tests,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Notice what is **not** in the list. Nothing involving `onboarded` and `renewed` together, and
@@ -1128,7 +1134,7 @@ def _(adjusted_effect, has_truth, mo, opps, true_ate):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Move the sliders. With 300 opportunities, C passes all but two or three of its 22 tests. At
@@ -1203,7 +1209,7 @@ def _(ck, equiv_left, equiv_right, mo, np, pd):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Three of the four graphs leave the same fingerprint. "X causes Y through Z", "Y causes X
@@ -1282,7 +1288,7 @@ def _(found_colliders, found_skeleton, mo, nx, plt, poc, true_skeleton):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     On the simulated opportunities the search gets the strong, local structure right. It also
@@ -1320,7 +1326,7 @@ def _():
     return (ex1_dsep_given_poc,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_dsep_given_poc, mo, numeric_frame, opps, partial_corr, poc_truth):
     def ex1_evidence():
         frame = numeric_frame(opps)
@@ -1352,7 +1358,7 @@ def _(ck, ex1_dsep_given_poc, mo, numeric_frame, opps, partial_corr, poc_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · The most efficient valid set
@@ -1370,7 +1376,7 @@ def _():
     return (ex2_efficient_set,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_efficient_set, mo):
     mo.vstack([
         ck.check.choice(ex2_efficient_set, ["segment", "deal_size", "urgency", "incumbent"], label="Exercise 2:",
@@ -1387,7 +1393,7 @@ def _(ck, ex2_efficient_set, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Estimate the identified effect
@@ -1404,7 +1410,7 @@ def _():
     return (ex3_effect,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_effect, mo, true_ate):
     mo.vstack([
         ck.check.number(ex3_effect, true_ate, tol=0.025, label="Exercise 3:"),
@@ -1416,7 +1422,7 @@ def _(ck, ex3_effect, mo, true_ate):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Refute a DAG with one test
@@ -1435,7 +1441,7 @@ def _():
     return (ex4_corr,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_corr, mo, numeric_frame, opps, partial_corr):
     ex4_reference, ex4_p = partial_corr(numeric_frame(opps), "poc", "intent_score")
     mo.vstack([
@@ -1452,7 +1458,7 @@ def _(ck, ex4_corr, mo, numeric_frame, opps, partial_corr):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Bounds for one segment
@@ -1470,7 +1476,7 @@ def _():
     return ex5_lower, ex5_upper
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_lower, ex5_upper, manski_bounds, mo, np, opps):
     ex5_reference = manski_bounds(opps[opps.segment == "Enterprise"])
     mo.vstack([
@@ -1489,7 +1495,7 @@ def _(ck, ex5_lower, ex5_upper, manski_bounds, mo, np, opps):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 6 · What is defensible on Friday
@@ -1512,7 +1518,7 @@ def _():
     return (ex6_defensible,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex6_defensible, mo):
     mo.vstack([
         ck.check.choice(ex6_defensible, {"b", "d", "e"}, label="Exercise 6:",
@@ -1528,7 +1534,7 @@ def _(ck, ex6_defensible, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CRO has two slides that disagree", """
@@ -1581,7 +1587,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

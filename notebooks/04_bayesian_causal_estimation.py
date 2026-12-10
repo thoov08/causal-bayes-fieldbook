@@ -24,7 +24,7 @@ def _():
     return ck, mo, np, pd, plt, pm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 4 · Bayesian estimation of causal effects
@@ -52,7 +52,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m04")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The estimand is fixed. Now it is statistics.
@@ -137,7 +143,7 @@ def _(accounts, has_truth, mo, treated, truth_table):
     return (raw_gap,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Why a regression coefficient is not the ATE
@@ -203,7 +209,7 @@ def _(mo, np, plt, toy_effect_a, toy_effect_b, toy_share_a, toy_share_b):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With the default sliders, the program is rare where it works best. OLS mostly reports the
@@ -243,7 +249,7 @@ def _(accounts, has_truth, mo, pd, smf, truth):
     return nrr_coefficient, ols_weights
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     In these accounts the OLS weights sit close to the segment shares, because the treated shares
@@ -336,7 +342,7 @@ def _(ck, np, pm):
     return build_outcome_model, fit_outcome_model, stacked
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Prior predictive check
@@ -379,7 +385,7 @@ def _(fit_main, mo, np, plt, stacked):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Fit and diagnostics
@@ -393,7 +399,7 @@ def _(ck, fit_main):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Posterior predictive check
@@ -441,7 +447,7 @@ def _(accounts, fit_main, mo, np, pd, plt):
     return ppc_cells, ppc_main
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The model reproduces the renewal rate in the cells it will be averaged over. Diagnostics and
@@ -512,7 +518,7 @@ def _(effect_draws, has_truth, mo, plt, raw_gap, treated, truth_table):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the table and the picture together.
@@ -576,7 +582,7 @@ def _(DATA_PATH, ck, mo, np, plt, smf):
     return gcomp_plugin, recovery_errors
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Build this habit before trusting any estimator on real data: simulate data shaped like
@@ -625,7 +631,7 @@ def _(accounts, effect_draws, explore_segment, explore_status, explore_usage, ha
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Narrow the population and the interval widens: fewer accounts carry the estimate, and the
@@ -710,7 +716,7 @@ def _(accounts, ck, effect_draws, fit_gen, mo, np, pd, stacked):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The two routes agree up to Monte Carlo error, as they must: they are the same computation.
@@ -836,7 +842,7 @@ def _(accounts, ck, early, fit_early, fit_early_pooled, fit_full_pooled, fit_mai
     return (pooling_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With all 4,000 accounts the two fits nearly coincide. Each segment has enough data to speak
@@ -854,7 +860,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Propensity scores: the other half of the problem
@@ -910,7 +916,7 @@ def _(fit_gen, mo, np, plt, treated):
     return effective_n, ipw_weights, propensity
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Overlap here is good. The two histograms share their whole range, almost no account has a
@@ -968,7 +974,7 @@ def _(mo, np, plt, weight_clip, weight_k):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     At $k = 2.5$ a handful of accounts carry most of the estimate: one unlikely-treated account
@@ -1038,7 +1044,7 @@ def _(accounts, has_truth, mo, np, pd, smf, truth_table):
     return aipw, hajek_ipw, nuisance_models, robustness
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read it row by row.
@@ -1059,7 +1065,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. The same estimand through DoWhy, and the refuter battery
@@ -1174,7 +1180,7 @@ def _(dowhy_table, mo, plt, sens_grid, sens_strengths):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The estimate erodes steadily and does not vanish anywhere on this grid: a hidden factor
@@ -1249,7 +1255,7 @@ def _(effect_draws, fit_early, mo, np, plt, prior_mean_pts, prior_sd_pts):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With 600 accounts the prior carries real weight and pulls a noisy estimate toward the pilots.
@@ -1302,7 +1308,7 @@ def _(early, early_treated, effects_main, fit_early, fit_early_informed, fit_ear
     return (prior_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     On the simulated snapshot the pilot prior agrees with the data, so it moves the ATE very
@@ -1399,7 +1405,7 @@ def _(accounts, decide_cost, decide_n, decide_rule, extension_value, mo, np, plt
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     What the controls show on the simulated accounts, at 800 accounts and $1,500 each:
@@ -1441,7 +1447,7 @@ def _():
     return (ex1_att,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_att, mo, truth_or_none):
     mo.vstack([
         ck.check.number(ex1_att, truth_or_none("ATT"), tol=0.03, label="Exercise 1:"),
@@ -1456,7 +1462,7 @@ def _(ck, ex1_att, mo, truth_or_none):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · A credible interval for Enterprise
@@ -1474,7 +1480,7 @@ def _():
     return ex2_lower, ex2_upper
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_lower, ex2_upper, mo, truth_or_none):
     mo.vstack([
         ck.check.interval(ex2_lower, ex2_upper, truth_or_none("CATE Enterprise"), label="Exercise 2:", max_width=0.15),
@@ -1489,7 +1495,7 @@ def _(ck, ex2_lower, ex2_upper, mo, truth_or_none):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · G-computation for NRR
@@ -1507,7 +1513,7 @@ def _():
     return (ex3_ate_nrr,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_ate_nrr, has_truth, mo, truth):
     mo.vstack([
         ck.check.number(ex3_ate_nrr, truth["ate_nrr"] if has_truth else None, tol=1.0, label="Exercise 3:", fmt=".2f"),
@@ -1524,7 +1530,7 @@ def _(ck, ex3_ate_nrr, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · IPW by hand
@@ -1541,7 +1547,7 @@ def _():
     return (ex4_ipw,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_ipw, mo, truth_or_none):
     mo.vstack([
         ck.check.number(ex4_ipw, truth_or_none("ATE"), tol=0.03, label="Exercise 4:"),
@@ -1557,7 +1563,7 @@ def _(ck, ex4_ipw, mo, truth_or_none):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · What would extending to everyone deliver?
@@ -1575,7 +1581,7 @@ def _():
     return ex5_lower, ex5_upper
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_lower, ex5_upper, has_truth, mo, treated, unit_effect_true):
     mo.vstack([
         ck.check.interval(ex5_lower, ex5_upper, float(unit_effect_true[~treated].sum()) if has_truth else None,
@@ -1590,7 +1596,7 @@ def _(ck, ex5_lower, ex5_upper, has_truth, mo, treated, unit_effect_true):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 6 · A placebo test for the g-computation estimator
@@ -1608,7 +1614,7 @@ def _():
     return (ex6_placebo,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex6_placebo, mo):
     mo.vstack([
         ck.check.passed(None if ex6_placebo is None else abs(float(ex6_placebo)) < 0.01, label="Exercise 6:",
@@ -1626,7 +1632,7 @@ def _(ck, ex6_placebo, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CFO has budget for 800 more onboardings", """
@@ -1673,7 +1679,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

@@ -49,10 +49,9 @@ def draw(edges, latent=(), treatment=None, outcome=None, adjusted=(), pos=None,
     """Draw a DAG. Latent nodes are dashed, treatment/outcome filled, adjusted nodes boxed."""
     g = graph(edges)
     if pos is None:
-        for layer, nodes in enumerate(nx.topological_generations(g)):
-            for node in nodes:
-                g.nodes[node]["layer"] = layer
-        pos = nx.multipartite_layout(g, subset_key="layer")
+        # Placed by hand: nx.multipartite_layout orders nodes differently from run to run.
+        layers = [list(nodes) for nodes in nx.topological_generations(g)]
+        pos = {node: (x, (len(nodes) - 1) / 2 - y) for x, nodes in enumerate(layers) for y, node in enumerate(nodes)}
     fig, ax = plt.subplots(figsize=figsize)
     nx.draw_networkx_edges(g, pos, ax=ax, arrows=True, arrowsize=14, node_size=2600,
                            edge_color="#667085", width=1.3, connectionstyle="arc3,rad=0.06")

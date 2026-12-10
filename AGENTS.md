@@ -36,6 +36,10 @@ Verify every notebook you touch with both `marimo check` and a script run. Wrap 
 - `coursekit/check.py` exercise checkers, hints, solutions, briefs, MCMC diagnostics gate.
 - `coursekit/scenarios/mNN_*.py` one simulator per module that needs its own data. Each has
   `simulate(...) -> (DataFrame, truth)` and `load(path=None)`.
+- `video/make.py` records a narrated walkthrough from a scene script in `video/scripts/`
+  (`uv run video/make.py m01`). Read `video/README.md` before writing or changing one. Output
+  goes to `video/out/` (git-ignored); `coursekit/video.py` shows it inside the notebook.
+  After changing what a notebook shows, re-record its video and check the stills (`--shots`).
 - `site/template.html` + `site/modules.json` -> `site/index.html` via `site/build.py`.
   Edit the template or the JSON, never `index.html` directly.
 
@@ -57,6 +61,8 @@ Verify every notebook you touch with both `marimo check` and a script run. Wrap 
 6. Numbers in prose must match what the code produces. Run it, read the output, then write.
    Say clearly what is simulated and what is real.
 7. Prose style: plain, direct, short sentences. No emoji.
+8. Prose cells, the walkthrough player cell and cells that call `ck.check.hint`, `.solution`
+   or `.brief` are `@app.cell(hide_code=True)`, so answers are not visible in folded code.
 
 ## marimo rules
 

@@ -26,7 +26,7 @@ def _():
     return CHANNELS, CHANNEL_COLORS, az, ck, mk, mo, np, pd, plt, pm, pt, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 10 · Marketing mix models and incrementality
@@ -56,7 +56,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m10")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Three ways to answer "what did marketing do?"
@@ -157,7 +163,7 @@ def _(CHANNELS, has_truth, mo, np, pd, smf, spend_totals, truth, weekly):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Model: the DAG an MMM assumes
@@ -199,7 +205,7 @@ def _(ck, mk, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Identify.** Read the table before any modelling.
@@ -225,7 +231,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Two transforms carry the marketing theory
@@ -315,7 +321,7 @@ def _(CHANNEL_COLORS, MAX_LAG, geometric_adstock, mo, np, plt, saturate, transfo
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to notice:
@@ -377,7 +383,7 @@ def _(CHANNELS, mo, np, plt, prior_b_mean):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     At 0.10 per channel the prior says media most likely drives a fifth to two thirds of pipeline,
@@ -618,7 +624,7 @@ def _(has_truth, mo, naive_roas_table):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Fix one: a demand control the DAG justifies
@@ -664,7 +670,7 @@ def _(has_truth, idata_proxy, mmm_ppc, mmm_proxy, mo, roas_table):
     return (proxy_roas_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. The geo lift test, analysed on its own
@@ -718,7 +724,7 @@ def _(geo, mo, np, plt):
     return (geo_scaled,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The model is a two-way layout with the withheld spend as the treatment dose:
@@ -817,7 +823,7 @@ def _(did_model, geo_scaled, geo_truth, has_geo_truth, idata_did, mo, np, plt, p
     return did_roas, lift_mean, lift_sd
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The experiment used no DAG beyond "regions were randomised", so the demand confounding that broke
@@ -899,7 +905,7 @@ def _(idata_final, mo, roas_table):
     return (final_roas_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the forest plot row by row.
@@ -973,7 +979,7 @@ def _(CHANNELS, CHANNEL_COLORS, az, contribution_draws, idata_final, mo, np, plt
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The third problem is the trade-off between adstock and saturation, and it depends on how much
@@ -1032,7 +1038,7 @@ def _(geometric_adstock, ident_cv, ident_noise, ident_pattern, mo, np, plt, satu
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With steady spend and 15% variation the shaded region covers most of the grid: almost any
@@ -1138,7 +1144,7 @@ def _(CHANNELS, CHANNEL_COLORS, az, budget_from, budget_pct, budget_to, design, 
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Try these and read all four numbers each time.
@@ -1146,8 +1152,9 @@ def _(mo):
     - **Events → search, 20%.** The model is close to sure this helps: events has the lowest marginal
       ROAS and search one of the highest. In the simulated truth the move does help, by about half of the
       model's expected gain, and the truth is inside the interval.
-    - **Raise it to 40%, then 60%.** The model's expected gain keeps growing. The warning turns on:
-      the plan now puts search spend above anything in three years of data. In the simulated truth
+    - **Raise it to 40%, then 60%.** The model's expected gain keeps growing. The extrapolation warning,
+      already showing at 20%, now matters much more: the plan puts search spend far above most of what
+      three years of data contain. In the simulated truth
       the gain stops growing after 20% and is almost gone at 60%, because search saturates sooner than
       the posterior mean curve says. Section 8 showed that the data barely constrains where search
       saturates. An MMM is fit on the mixes that were tried. Its answer about a mix far from those is
@@ -1164,7 +1171,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Exercises
@@ -1184,7 +1191,7 @@ def _():
     return (ex1_adstock_peak,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_adstock_peak, geometric_adstock, mo, weekly):
     mo.vstack([
         ck.check.number(ex1_adstock_peak, float(geometric_adstock(weekly.spend_events.to_numpy(), 0.6).max()), tol=0.5, label="Exercise 1:", fmt=".1f"),
@@ -1201,7 +1208,7 @@ def _(ck, ex1_adstock_peak, geometric_adstock, mo, weekly):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Would their own search volume be a good control?
@@ -1223,7 +1230,7 @@ def _():
     return (ex2_branded_search_valid,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_branded_search_valid, mo):
     mo.vstack([
         ck.check.choice(ex2_branded_search_valid, False, label="Exercise 2:",
@@ -1243,7 +1250,7 @@ def _(ck, ex2_branded_search_valid, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · The lift test as a two-by-two
@@ -1261,7 +1268,7 @@ def _():
     return (ex3_did_roas,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_did_roas, geo_truth, has_geo_truth, lift_mean, mo):
     mo.vstack([
         ck.check.number(ex3_did_roas, geo_truth["incremental_roas"] if has_geo_truth else None, tol=1.0, label="Exercise 3:", fmt=".2f"),
@@ -1280,7 +1287,7 @@ def _(ck, ex3_did_roas, geo_truth, has_geo_truth, lift_mean, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Report search ROAS from the calibrated model
@@ -1298,7 +1305,7 @@ def _():
     return ex4_lower, ex4_upper
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_lower, ex4_upper, has_truth, mo, truth):
     mo.vstack([
         ck.check.interval(ex4_lower, ex4_upper, truth["roas"]["search"] if has_truth else None, label="Exercise 4:", max_width=2.5, fmt=".2f"),
@@ -1313,7 +1320,7 @@ def _(ck, ex4_lower, ex4_upper, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · A reallocation as a probability
@@ -1331,7 +1338,7 @@ def _():
     return (ex5_prob_better,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(CHANNELS, ck, ex5_prob_better, has_truth, mk, mo, reallocation_gain_draws, shift_multipliers, weekly):
     def ex5_check():
         mult = shift_multipliers("webinars", "social", 0.30)
@@ -1356,7 +1363,7 @@ def _(CHANNELS, ck, ex5_prob_better, has_truth, mk, mo, reallocation_gain_draws,
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CMO and the CFO disagree about paid search", """
@@ -1407,7 +1414,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

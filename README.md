@@ -30,6 +30,22 @@ A later module, for scale: the marketing mix model in module 10.
 
 ![Module 10 notebook: marketing mix models and incrementality](docs/img/notebook-10-mmm.png)
 
+## Walkthrough videos
+
+Every notebook has a narrated walkthrough of two to three minutes: the question, the key
+interactive moments, one exercise being solved, and where the module leads. Open
+**Watch the walkthrough** at the top of a notebook, or play it on the companion page.
+
+The videos are not stored in git. Get them with either of:
+
+```bash
+sh video/fetch.sh               # download all of them from the repository's release
+uv run video/make.py m01        # record one from its scene script (first run downloads a speech model)
+```
+
+They are recorded automatically: `video/make.py` drives the notebook in a headless browser,
+captures the screen, and adds synthetic narration and captions. See `video/README.md`.
+
 ## Modules
 
 | # | Notebook | Case | Data |

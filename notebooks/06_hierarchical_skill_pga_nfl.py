@@ -20,7 +20,7 @@ def _():
     return az, ck, mo, np, nx, pd, plt, pm, pt, st
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 6 · Hierarchical models for skill: strokes gained and crossed effects
@@ -46,7 +46,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m06")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The data: strokes gained by category
@@ -110,7 +116,7 @@ def _(DATA_PATH, ck, mo, np):
     return CATS, SG, all_rounds, has_truth, rounds, rounds_per_player, truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Two things were done to the simulated data, and you should know both.
@@ -189,7 +195,7 @@ def _(CATS, SG, has_truth, np, pd, rounds, truth):
             player_rounds, raw_player_mean, rows, true_ability, true_fit, y_rows)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Priors for a vector of skills
@@ -296,7 +302,7 @@ def _(CATS, age1_player, age2_player, age_decades, inv_sqrt_n, n_players, np, pl
     return build_skill_model, fit_skill_model
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The likelihood is the story's step 2 applied to a mean of $n$ rounds, as in Module 2:
@@ -342,7 +348,7 @@ def _(build_skill_model, mo, np, plt, pm, raw_player_mean):
     return (model_skill,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Model 1: correlated skills
@@ -502,7 +508,7 @@ def _(CATS, has_truth, idata_skill, mo, np, plt, player_rounds, raw_player_mean,
     return ability_skill, centred, recovery_plot
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. How much to regress a player
@@ -568,7 +574,7 @@ def _(CATS, mo, sigma_skill, tau_skill):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. A collider in the data: the cut
@@ -624,7 +630,7 @@ def _(CUT_DAG, all_rounds, ck, has_truth, mo, np, plt, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     `made_cut` is a descendant of the outcome. Conditioning on it, by adding it to a regression or by keeping
@@ -788,7 +794,7 @@ def _(CATS, has_truth, idata_full, mo, np, pd, plt, true_fit):
     return ott_loss_draws, ott_peak_draws
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **How far to trust the age curve.** It is identified from two sources: older and younger players differ on
@@ -843,7 +849,7 @@ def _(CATS, correlation_summary, has_truth, idata_full, mo, np, plt, player_name
     return corr_full, fit_draws, longest_fit_player
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. From posterior to prediction
@@ -910,7 +916,7 @@ def _(SG, ability_draws, fit_draws, has_truth, matchup_a, matchup_b, matchup_pre
     return matchup_probability, true_matchup_probability, true_round_noise
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Even the best player on the board beats the second best barely more than half the time over one round.
@@ -965,7 +971,7 @@ def _(SG, ability_draws, field_premium, field_size, fit_draws, has_truth, mo, np
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Everything in Sections 1 to 7 is prediction. "Skill" is a summary of what a player has done in the conditions
@@ -1041,7 +1047,7 @@ def _(ck, mo, np, nx, pd, plt):
     return coaches_per_qb, isolated_pairs, main_coach, nfl_games, qbs_per_coach
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Model, then identify
@@ -1265,7 +1271,7 @@ def _(idata_crossed, isolated_pairs, mo, np, separation):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Refute: what would it take for the split to be right?
@@ -1355,7 +1361,7 @@ def _(mo, simulate_mobility):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. What "separating QB from coach" can and cannot mean
@@ -1399,7 +1405,7 @@ def _():
     return (ex1_putt_regress_share,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_putt_regress_share, has_truth, mo, truth):
     def ex1_truth():
         if not has_truth:
@@ -1421,7 +1427,7 @@ def _(ck, ex1_putt_regress_share, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Are good drivers good iron players?
@@ -1438,7 +1444,7 @@ def _():
     return ex2_corr_hi, ex2_corr_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_corr_hi, ex2_corr_lo, has_truth, mo, np, true_ability):
     mo.vstack([
         ck.check.interval(ex2_corr_lo, ex2_corr_hi, float(np.corrcoef(true_ability["ott"], true_ability["app"])[0, 1]) if has_truth else None,
@@ -1473,7 +1479,7 @@ def _():
     return (ex3_matchup_prob,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_matchup_prob, has_truth, matchup_probability, mo, ranked_players, true_matchup_probability):
     mo.vstack([
         ck.check.number(ex3_matchup_prob, true_matchup_probability(ranked_players[0], ranked_players[4]) if has_truth else None,
@@ -1510,7 +1516,7 @@ def _():
     return ex4_fit_hi, ex4_fit_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_fit_hi, ex4_fit_lo, has_truth, longest_fit_player, mo, true_fit):
     mo.vstack([
         ck.check.interval(ex4_fit_lo, ex4_fit_hi, float(2 * true_fit[longest_fit_player]) if has_truth else None,
@@ -1526,7 +1532,7 @@ def _(ck, ex4_fit_hi, ex4_fit_lo, has_truth, longest_fit_player, mo, true_fit):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · What does a decade cost off the tee?
@@ -1543,7 +1549,7 @@ def _():
     return ex5_age_hi, ex5_age_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_age_hi, ex5_age_lo, has_truth, mo):
     mo.vstack([
         ck.check.interval(ex5_age_lo, ex5_age_hi, -0.22 if has_truth else None, label="Exercise 5:", max_width=0.3),
@@ -1579,7 +1585,7 @@ def _():
     return (ex6_goff_campbell_corr,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex6_goff_campbell_corr, mo, separation):
     mo.vstack([
         ck.check.number(ex6_goff_campbell_corr, float(separation.set_index("qb").loc["J.Goff", "corr(qb, coach)"]), tol=0.03, label="Exercise 6:"),
@@ -1596,7 +1602,7 @@ def _(ck, ex6_goff_campbell_corr, mo, separation):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo, np, separation):
     def brief_numbers():
         row = separation.set_index("qb").loc["B.Purdy"]
@@ -1645,7 +1651,7 @@ def _(ck, mo, np, separation):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

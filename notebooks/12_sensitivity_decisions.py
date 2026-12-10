@@ -26,7 +26,7 @@ def _():
     return CausalModel, az, ck, m12, mo, np, pd, plt, pm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 12 · Sensitivity analysis and Bayesian decisions
@@ -56,6 +56,12 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m12")
+    return
+
+
 @app.cell
 def _(mo):
     # Bring your own data: set DATA_PATH to a CSV or Parquet file with the columns in
@@ -79,7 +85,7 @@ def _(DATA_PATH, ck, m12):
     return SEGMENTS, accounts, has_truth, seg_arr_total, seg_idx, seg_n, truth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The estimate we are about to stress
@@ -101,7 +107,7 @@ def _(ck, m12):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Identify.** `{segment, usage_pre}` satisfies the backdoor criterion. `champion` is latent,
@@ -141,7 +147,7 @@ def _(full_fit, has_truth, mo, naive_fit, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The adjusted estimate is right because the simulator was written so that the adjustment set
@@ -207,7 +213,7 @@ def _(make_formula, np, smf):
     return benchmark_bound, ovb_bias, partial_r2, robustness_value
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Move the confounder yourself
@@ -309,7 +315,7 @@ def _(full_benchmark_rows, full_fit, mo, pd, robustness_value):
     return (full_rv,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### The same analysis in DoWhy
@@ -392,7 +398,7 @@ def _(dowhy_fig, dowhy_summary, full_rv, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Create a real violation and see what the tools say
@@ -425,7 +431,7 @@ def _(ADJUST_SHORT, accounts, full_fit, has_truth, mo, robustness_value, sensiti
     return (short_rv,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the panel the way you would have without the answer key. The estimate is far from zero
@@ -464,7 +470,7 @@ def _():
     return (ex1_rv_short,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_rv_short, mo, short_rv):
     mo.vstack([
         ck.check.number(ex1_rv_short, float(short_rv), tol=0.003, label="Exercise 1:"),
@@ -478,7 +484,7 @@ def _(ck, ex1_rv_short, mo, short_rv):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Check the identity against a known confounder
@@ -497,7 +503,7 @@ def _():
     return (ex2_implied_bias,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ADJUST_FULL, accounts, ck, ex2_implied_bias, full_fit, mo, partial_r2, short_fit):
     usage_r2_t = partial_r2(accounts, "onboarded", ADJUST_FULL, "usage_pre")
     usage_r2_y = partial_r2(accounts, "nrr", ["onboarded"] + ADJUST_FULL, "usage_pre")
@@ -520,7 +526,7 @@ def _(ADJUST_FULL, accounts, ck, ex2_implied_bias, full_fit, mo, partial_r2, sho
     return usage_r2_t, usage_r2_y
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. The Bayesian version: put $U$ in the model
@@ -596,7 +602,7 @@ def _(SEGMENTS, accounts, bench_delta, bench_lambda, np, pm, seg_idx, seg_n):
     return build_outcome_model, seg_weight
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4a. The outcome model with no hidden confounder
@@ -686,7 +692,7 @@ def _(SEGMENTS, base_idata, has_truth, mo, np, pd, truth):
     return ate_base_draws, beta_draws, summarise_effects
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 4b. Add the hidden confounder
@@ -810,7 +816,7 @@ def _(DIRECTIONS, ate_sens_draws, direction_choice, has_truth, mo, np, plt, prio
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Three things to take from the panel:
@@ -842,7 +848,7 @@ def _():
     return ex3_hi, ex3_lo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_hi, ex3_lo, has_truth, mo, truth):
     mo.vstack([
         ck.check.interval(ex3_lo, ex3_hi, truth["ate_nrr"] if has_truth else None, label="Exercise 3:", max_width=30, fmt=".1f"),
@@ -861,7 +867,7 @@ def _(ck, ex3_hi, ex3_lo, has_truth, mo, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Checks worth making routine
@@ -916,7 +922,7 @@ def _(ADJUST_FULL, ADJUST_SHORT, accounts, make_formula, mo, pd, smf):
     return (nc_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Read a negative control
@@ -936,7 +942,7 @@ def _():
     return ex4_pass_is_informative, ex4_seats_z
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(accounts, ck, ex4_pass_is_informative, ex4_seats_z, mo, smf):
     seats_fit = smf.ols("seats ~ onboarded + C(segment)", data=accounts).fit()
     seats_z = float(seats_fit.tvalues["onboarded"])
@@ -977,7 +983,7 @@ def _(dowhy_estimate, dowhy_placebo, dowhy_random_cause, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 5c. Measurement error
@@ -1013,7 +1019,7 @@ def _(accounts, flip_rate, full_fit, mo, np, smf):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Ten percent bad flags costs roughly a quarter of the effect. If the error is not random (CSMs
@@ -1111,7 +1117,7 @@ def _(accounts, full_fit, has_truth, me_idata, mo, np, pd, smf, truth):
     return (me_table,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### 5d. Missing outcomes
@@ -1170,7 +1176,7 @@ def _(accounts, has_truth, mo, np, shortfall_control, shortfall_treated, smf, tr
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. From a posterior to a decision
@@ -1293,7 +1299,7 @@ def _(DIRECTIONS, SEGMENTS, averse, cost_ent, cost_mid, cost_smb, direction_choi
     return (live_net,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Read the first table at the default settings.
@@ -1333,7 +1339,7 @@ def _():
     return (ex5_evpi_enterprise,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(COST_DEFAULT, SEGMENTS, ck, ex5_evpi_enterprise, mo, net_dollars, np, pd, sensitivity_draws, usd):
     def evpi_by_segment(k, direction=0, costs=tuple(COST_DEFAULT.values()), seed=12):
         net = net_dollars(sensitivity_draws(k, direction, seed=seed), list(costs))
@@ -1359,7 +1365,7 @@ def _(COST_DEFAULT, SEGMENTS, ck, ex5_evpi_enterprise, mo, net_dollars, np, pd, 
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Is a randomised pilot worth a quarter?
@@ -1450,7 +1456,7 @@ def _(DIRECTIONS, SEGMENTS, cost_ent, cost_mid, cost_smb, direction_choice, mo, 
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try, and what each shows:
@@ -1484,7 +1490,7 @@ def _():
     return (ex6_arr_threshold,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(COST_DEFAULT, accounts, beta_draws, ck, ex6_arr_threshold, has_truth, mo, seg_idx, truth, usd_md):
     arr_threshold = COST_DEFAULT["Enterprise"] / (beta_draws[:, 2].mean() / 100)
 
@@ -1511,7 +1517,7 @@ def _(COST_DEFAULT, accounts, beta_draws, ck, ex6_arr_threshold, has_truth, mo, 
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### The sequential version: bandits and Thompson sampling
@@ -1582,7 +1588,7 @@ def _(bandit_true_net, mo, np, plt, usd_md):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Thompson sampling adapts to the truth without being told how long to explore. Move the slider
@@ -1662,7 +1668,7 @@ def _(COST_DEFAULT, SEGMENTS, full_rv, mo, nc_table, net_dollars, np, pilot_valu
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CFO pushes back", """
@@ -1711,7 +1717,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

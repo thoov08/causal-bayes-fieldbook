@@ -20,7 +20,7 @@ def _():
     return az, ck, m7, mo, nnls, np, pd, plt, pm, smf
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 7 · Quasi-experiments I: difference-in-differences and synthetic control
@@ -49,7 +49,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m07")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The estimand and the assumption
@@ -185,7 +191,7 @@ def _(first_month, has_truth, panel, plt, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The dotted orange line is what DiD believes would have happened: the control path, moved up
@@ -267,7 +273,7 @@ def _(anticipation_slider, did_2x2, event_study_ols, m7, mo, plt, violation_slid
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Things to try, and what each shows:
@@ -433,7 +439,7 @@ def _(did_estimate, did_idata, has_truth, mo, np, panel, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. The event study: a pre-trend check that cannot prove anything
@@ -594,7 +600,7 @@ def _(plt, stag_panel):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     TWFE is still a weighted average of the cohort-month effects, but you did not choose the
@@ -652,7 +658,7 @@ def _(cohort_dropdown, growth_slider, m7, mo, np, plt, smf, twfe_ols):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### The fix: estimate every cohort-by-time effect, then aggregate on purpose
@@ -774,7 +780,7 @@ def _(has_truth, mo, np, pd, plt, stag_cells, stag_idata, stag_truth, stag_twfe)
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Synthetic control: one treated unit and no parallel trends
@@ -853,7 +859,7 @@ def _(ck, m7, mo, plt, sc_X, sc_has_truth, sc_months, sc_post, sc_treated_name, 
     return (sc_did_cumulative,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     DiD roughly doubles the true effect. It credits the launch with growth London would have had anyway.
@@ -991,7 +997,7 @@ def _(mo, np, plt, sc_counterfactual, sc_did_cumulative, sc_donors, sc_gap_draws
     return (sc_cumulative,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Refute: prior sensitivity and placebo-in-space
@@ -1078,7 +1084,7 @@ def _(ck, mo, np, plt, sc_cumulative, sc_flat_cumulative, sc_flat_idata, sc_has_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### How much pre-period is enough?
@@ -1124,7 +1130,7 @@ def _(m7, mo, plt, sc_noise_slider, sc_pre_slider, sc_seed_slider, simplex_least
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Step through a few seeds at 12 pre-launch months, then at 48. Short pre-periods give a good
@@ -1205,7 +1211,7 @@ def _(ck, mo, nfl_games, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Query.** For teams that fired their coach mid-season, how much did offensive EPA per play
@@ -1418,7 +1424,7 @@ def _(mo, naive_case_did, nfl_case_names, nfl_games, nfl_idata, nfl_rebound, nfl
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 8. Which design, when
@@ -1462,7 +1468,7 @@ def _():
     return (ex1_did,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_did, has_truth, mo, truth):
     mo.vstack([
         ck.check.number(ex1_did, truth["att"] if has_truth else None, tol=0.15, label="Exercise 1:"),
@@ -1497,7 +1503,7 @@ def _():
     return (ex2_att_no_anticipation,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(antic_truth, ck, ex2_att_no_anticipation, mo):
     mo.vstack([
         ck.check.number(ex2_att_no_anticipation, antic_truth["att"], tol=0.10, label="Exercise 2:"),
@@ -1514,7 +1520,7 @@ def _(antic_truth, ck, ex2_att_no_anticipation, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · A clean comparison inside a staggered rollout
@@ -1532,7 +1538,7 @@ def _():
     return (ex3_first_cohort_att,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(DATA_PATH, ck, ex3_first_cohort_att, mo, stag_truth):
     mo.vstack([
         ck.check.number(ex3_first_cohort_att, stag_truth["att_by_cohort"][9] if DATA_PATH is None else None, tol=0.35, label="Exercise 3:"),
@@ -1547,7 +1553,7 @@ def _(DATA_PATH, ck, ex3_first_cohort_att, mo, stag_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · An interval for the monthly effect
@@ -1566,7 +1572,7 @@ def _():
     return (ex4_monthly_interval,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_monthly_interval, mo, sc_has_truth, sc_truth):
     ex4_low, ex4_high = ex4_monthly_interval if ex4_monthly_interval is not None else (None, None)
     mo.vstack([
@@ -1582,7 +1588,7 @@ def _(ck, ex4_monthly_interval, mo, sc_has_truth, sc_truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Real data: the Colts in 2022
@@ -1602,7 +1608,7 @@ def _():
     return (ex5_colts_did,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(EX5_VERIFIED, ck, ex5_colts_did, mo):
     mo.vstack([
         ck.check.number(ex5_colts_did, EX5_VERIFIED, tol=0.005, label="Exercise 5:"),
@@ -1629,7 +1635,7 @@ def _():
     return (EX5_VERIFIED,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo):
     mo.vstack([
         ck.check.brief("The CRO wants to roll the Team plan out everywhere", """
@@ -1682,7 +1688,7 @@ def _(ck, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

@@ -18,7 +18,7 @@ def _():
     return az, ck, mo, np, pd, plt, pm, st
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 2 · The Bayesian workflow, generatively
@@ -43,7 +43,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m02")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The loop, and where each step lives in the API
@@ -127,7 +133,7 @@ def _(mo, np, plt, story_dropbacks, story_seed, story_tau):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With τ near 0.10 and per-play noise near 1.37 (the values the real data will give us), a QB
@@ -213,7 +219,7 @@ def _(dropbacks, games, mo, np, plt, st):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Prior predictive check
@@ -282,7 +288,7 @@ def _(games, mo, np, plt, prior_mu_sd, prior_sigma_sd, prior_tau_sd):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Try `s_τ = 1`. The "uninformative" choice says a typical league has quarterbacks a full point
@@ -383,7 +389,7 @@ def _(build_qb_model, mo, np, plt, pm, y_game):
     return (model_story,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Three likelihoods, one posterior predictive check
@@ -497,7 +503,7 @@ def _(all_games, idata_story, idata_student, mo, ppc_table, st):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Diagnostics, and a parameterization surprise
@@ -561,7 +567,7 @@ def _(az, ck, idata_story, idata_story_centered, mo, pd, plt, trace_param):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. What the posterior says: shrinkage
@@ -645,7 +651,7 @@ def _(league_mu, mo, np, plt, qb_names, qb_pick, qb_versus, shrink_table, theta_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     EPA is in points, so the translation for a coach is direct: a gap of 0.05 EPA/play over 35
@@ -747,7 +753,7 @@ def _(az, idata_defense, idata_offense, idata_story, loo_table, mo, np):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. A model that fits is still silent about causes
@@ -775,7 +781,7 @@ def _(ck):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Three things in this graph break a causal reading of $\theta_j$.
@@ -842,7 +848,7 @@ def _(cast_matching, cast_share, mo, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The blue bar barely moves when you drag the sliders. As a forecast for the same QB on the same
@@ -880,7 +886,7 @@ def _():
     return (ex1_prior_outside,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_prior_outside, mo):
     mo.vstack([
         ck.check.number(ex1_prior_outside, 0.213, tol=0.015, label="Exercise 1:"),
@@ -899,7 +905,7 @@ def _(ck, ex1_prior_outside, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · How many dropbacks until we believe you?
@@ -916,7 +922,7 @@ def _():
     return (ex2_half_weight_n,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_half_weight_n, mo, sigma_hat, tau_hat):
     mo.vstack([
         ck.check.number(ex2_half_weight_n, sigma_hat**2 / tau_hat**2, tol=12, label="Exercise 2:", fmt=".0f"),
@@ -933,7 +939,7 @@ def _(ck, ex2_half_weight_n, mo, sigma_hat, tau_hat):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · A posterior predictive p-value
@@ -951,7 +957,7 @@ def _():
     return (ex3_student_pvalue,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_student_pvalue, idata_student, kurtosis_stat, mo, ppc_pvalue):
     mo.vstack([
         ck.check.number(ex3_student_pvalue, ppc_pvalue(idata_student, kurtosis_stat)[0], tol=0.02, label="Exercise 3:"),
@@ -967,7 +973,7 @@ def _(ck, ex3_student_pvalue, idata_student, kurtosis_stat, mo, ppc_pvalue):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · A probability a coach can use
@@ -984,7 +990,7 @@ def _():
     return (ex4_prob_allen_over_mahomes,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex4_prob_allen_over_mahomes, mo, np, qb_names, theta_draws):
     def allen_mahomes_truth():
         allen = theta_draws[int(np.flatnonzero(qb_names == "J.Allen")[0])]
@@ -1005,7 +1011,7 @@ def _(ck, ex4_prob_allen_over_mahomes, mo, np, qb_names, theta_draws):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Is there anything left for the Student-t to do?
@@ -1023,7 +1029,7 @@ def _():
     return (ex5_nu_mean,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_nu_mean, mo):
     mo.vstack([
         ck.check.passed(None if ex5_nu_mean is None else bool(20 < ex5_nu_mean < 80), label="Exercise 5:",
@@ -1041,7 +1047,7 @@ def _(ck, ex5_nu_mean, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 6 · What does the fit license?
@@ -1063,7 +1069,7 @@ def _():
     return (ex6_licensed_question,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex6_licensed_question, mo):
     mo.vstack([
         ck.check.choice(ex6_licensed_question, "B", label="Exercise 6:",
@@ -1078,7 +1084,7 @@ def _(ck, ex6_licensed_question, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, mo, np, qb_names, shrink_table, theta_draws):
     def brief_numbers():
         mullens = int(np.flatnonzero(qb_names == "N.Mullens")[0]); cousins = int(np.flatnonzero(qb_names == "K.Cousins")[0])
@@ -1129,7 +1135,7 @@ def _(ck, mo, np, qb_names, shrink_table, theta_draws):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap

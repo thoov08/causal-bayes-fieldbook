@@ -18,7 +18,7 @@ def _():
     return ck, m05, m11, mo, np, pd, plt, pm
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Module 11 · Structural causal models and counterfactuals
@@ -48,7 +48,13 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
+def _(ck):
+    ck.video.player("m11")
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. The query: one account, after the fact
@@ -70,7 +76,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Same rung 2, different rung 3
@@ -138,7 +144,7 @@ def _(demo_hurt, demo_p0, demo_p1, m11, mo, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     With the defaults, the answer to "would this untreated failure have succeeded if treated?"
@@ -184,7 +190,7 @@ def _(ck, m11):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The same issue exists for continuous outcomes, where it hides better. Suppose
@@ -234,7 +240,7 @@ def _(m11, mo, np, plt, rho, y_observed):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Abduction, action, prediction
@@ -565,7 +571,7 @@ def _(churned_untreated, has_truth, mo, np, p0_draws, p1_draws, pd, plt, truth):
     return ps_draws, ps_mean
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Individual effects and population effects
@@ -607,7 +613,7 @@ def _(accounts, has_truth, mo, pd, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Probabilities of causation, and what data can say about them
@@ -691,7 +697,7 @@ def _(coupling, m11, mo, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Slide to the left. The three stats on top barely move. The bounds barely move. The blue
@@ -749,7 +755,7 @@ def _(accounts, has_truth, m11, mo, np, p0_draws, p1_draws, pd, truth):
     return pc_numbers, pc_result
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 7. Application: which churned accounts would onboarding have saved?
@@ -840,7 +846,7 @@ def _(accounts, churned_untreated, has_truth, mo, np, p0_mean, p1_mean, pd, plt,
     return (attribution,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     One more difference from rung 2. An adjustment set must be pre-treatment: conditioning on
@@ -872,8 +878,8 @@ def _(m05, mo):
     }
     mo.md(f"""
     **Week 1, 2019. Jets against Bills.** The Jets lead by {regret_play.score_differential:.0f} with
-    {regret_play.minutes_left:.0f} minutes left and face 4th and {regret_play.ydstogo:.0f} at their own
-    {100 - regret_play.yardline_100:.0f}. Pre-snap win probability: {regret_play.wp:.2f}. They punt. They
+    {regret_play.minutes_left:.0f} minutes left and face 4th and {regret_play.ydstogo:.0f} at
+    their own {100 - regret_play.yardline_100:.0f}. Pre-snap win probability: {regret_play.wp:.2f}. They punt. They
     lose 17-16.
 
     Inputs, and where each comes from:
@@ -970,7 +976,7 @@ def _(m11, mo, regret_inputs):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Exercises
@@ -990,7 +996,7 @@ def _():
     return (ex1_ps,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex1_ps, m11, mo):
     mo.vstack([
         ck.check.number(ex1_ps, m11.response_types(0.30, 0.60, 0.0)["ps"], tol=0.005, label="Exercise 1:"),
@@ -1006,7 +1012,7 @@ def _(ck, ex1_ps, m11, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 2 · Bound it without the assumption
@@ -1025,7 +1031,7 @@ def _():
     return (ex2_pn_upper,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex2_pn_upper, has_truth, mo, pc_result, truth):
     mo.vstack([
         ck.check.number(ex2_pn_upper, pc_result["pn"][1], tol=0.005, label="Exercise 2:"),
@@ -1044,7 +1050,7 @@ def _(ck, ex2_pn_upper, has_truth, mo, pc_result, truth):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 3 · Abduction in the other direction
@@ -1066,7 +1072,7 @@ def _(np, onboarded_obs, renewed_obs):
     return ex3_account, ex3_pn
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex3_account, ex3_pn, mo, p0_mean, p1_mean):
     mo.vstack([
         ck.check.number(ex3_pn, float((p1_mean[ex3_account] - p0_mean[ex3_account]) / p1_mean[ex3_account]),
@@ -1091,7 +1097,7 @@ def _(ck, ex3_account, ex3_pn, mo, p0_mean, p1_mean):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 4 · Score the post-mortem list
@@ -1110,7 +1116,7 @@ def _():
     return (ex4_saved_share,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(attribution, ck, ex4_saved_share, has_truth, mo):
     ex4_reference = (float(attribution.sort_values("churn_risk", ascending=False).head(100)["truly_saved"].mean())
                      if has_truth else None)
@@ -1127,7 +1133,7 @@ def _(attribution, ck, ex4_saved_share, has_truth, mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Exercise 5 · Regret on 4th and 1
@@ -1145,7 +1151,7 @@ def _():
     return (ex5_counterfactual_win,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(ck, ex5_counterfactual_win, m11, mo, regret_inputs):
     ex5_reference = m11.regret_scm(**{**regret_inputs, "p_convert": 0.70}, coupling=1.0, n=1000)["analytic"]
     mo.vstack([
@@ -1164,7 +1170,7 @@ def _(ck, ex5_counterfactual_win, m11, mo, regret_inputs):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(acme_analytic, acme_cf, ck, mo, pc_result):
     mo.vstack([
         ck.check.brief("The VP of Customer Success wants names", f"""
@@ -1217,7 +1223,7 @@ def _(acme_analytic, acme_cf, ck, mo, pc_result):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Recap
